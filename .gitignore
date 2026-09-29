@@ -1,0 +1,13 @@
+# Python & virtual environment
+.venv/
+*__pycache__/
+*.py[cod]
+
+# Local Manim renders & build caches (MP4s kept locally only)
+media/
+
+# Archives & OS/Office temporary files
+*.zip
+~$*
+.DS_Store
+Thumbs.db
