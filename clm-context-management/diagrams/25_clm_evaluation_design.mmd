@@ -1,0 +1,16 @@
+%% Context Atlas · New Slide 27 · reported CLM comparison setup
+flowchart TB
+  SETUP[Controlled zero-shot comparison] --> MODEL[Qwen3.6-27B · 32K context]
+  SETUP --> HARNESS[Shared Mini-SWE-Agent backbone]
+  SETUP --> CAP[100-turn cap]
+  MODEL --> TASKS[Benchmarks: coding · deep research · long-horizon optimization]
+  HARNESS --> BASE[Baselines: summary · MEM1 · Self-Compact · ACM · RLM]
+  CAP --> METRIC[Task score + prefix-reuse FLOPs]
+  TASKS --> METRIC
+  BASE --> METRIC
+  classDef setup fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+  classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+  classDef eval fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+  class SETUP,HARNESS,CAP setup
+  class MODEL model
+  class TASKS,BASE,METRIC eval

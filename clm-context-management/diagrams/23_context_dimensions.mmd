@@ -1,0 +1,21 @@
+%% Context Atlas · New Slide 6 · presenter-defined framework
+flowchart LR
+  subgraph WHAT[WHAT · Information]
+    direction TB
+    R[RAG] --> M[Memory] --> S[Skills]
+  end
+  subgraph HOW[HOW · Policy]
+    direction TB
+    I[Inspect] --> E[Edit / compress] --> P[Persist / retrieve]
+  end
+  subgraph WHERE[WHERE · Control]
+    direction TB
+    H[Harness] --> C[CLM] --> RT[Runtime]
+  end
+  WHAT --- HOW --- WHERE
+  classDef info fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+  classDef policy fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+  classDef control fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+  class R,M,S info
+  class I,E,P policy
+  class H,C,RT control

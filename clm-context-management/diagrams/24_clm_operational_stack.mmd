@@ -1,0 +1,13 @@
+%% Context Atlas · New Slide 24 · CLM operational boundary
+flowchart LR
+  LLM[Existing language model] <--> FILE[Editable context file]
+  FILE <--> SYNC[Context synchronization]
+  SYNC --> LIVE[Next live context]
+  LIVE --> SERVE[Inference / cache runtime]
+  SERVE --> LLM
+  classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+  classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+  classDef runtime fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+  class LLM model
+  class FILE,LIVE context
+  class SYNC,SERVE runtime

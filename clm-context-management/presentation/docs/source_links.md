@@ -66,3 +66,11 @@ figures-generated/
 ```
 
 Do not spend time downloading vendor/brand logos. The presentation uses text labels and a consistent custom diagram language rather than brand-heavy visuals.
+
+
+## Newly added slides and assets
+
+- Slide 6 · Three dimensions of context: presenter-defined framework. Optional editable diagram: `mermaid/23_context_dimensions.mmd`.
+- Slide 24 · CLM operational stack: CLM v1 paper, Sections 4–5: https://arxiv.org/html/2609.37725. Optional diagram: `mermaid/24_clm_operational_stack.mmd`.
+- Slide 27 · Experimental setup: CLM v1, Sections 5.1 and Appendix E: https://arxiv.org/html/2609.37725. Optional diagram: `mermaid/25_clm_evaluation_design.mmd`.
+- Slide 35 · Risk/mitigation matrix: CLM discussion and SCR appendix: https://arxiv.org/html/2609.37725; AgentDojo: https://arxiv.org/abs/2406.13352. Optional diagram: `mermaid/26_clm_risk_mitigation.mmd`. Mitigations are presenter proposals, not results established by these papers.

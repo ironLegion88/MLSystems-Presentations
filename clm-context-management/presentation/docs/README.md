@@ -4,9 +4,7 @@ This bundle contains **source assets and a slide-wise collection plan** for the 
 
 ## Locked slide numbering
 
-- Slides 1–33 match the slide blueprint.
-- **Slide 34 is the complete OS analogy**, inserted immediately after Slide 33 (“What exactly are we scaling?”).
-- Slides 35–36 are the bibliography/reference slides.
+- The updated deck contains 40 slides. Slides 6, 24, 27, and 35 are additions; the complete OS analogy is Slide 37, immediately before the final thesis at Slide 38. Bibliography slides are 39–40.
 
 ## Visual language
 
@@ -37,7 +35,7 @@ context_atlas_bundle/
 └── mermaid/
     ├── 01_agent_loop.mmd
     ├── ...
-    └── 22_os_analogy_slide34.mmd
+    └── 22_os_analogy_slide37.mmd
 ```
 
 ## Manim scenes
@@ -48,12 +46,13 @@ All animations are in `manim/context_atlas_scenes.py`. Scene → slide mapping:
 |---:|---|---|
 | 2 | `ContextAccumulationScene` | Agent steps add observations; useful state is compacted |
 | 4 | `ScalingComparisonScene` | Classical ML pipeline vs stateful agentic computation |
-| 9 | `VirtualMemoryScene` | Move detail into persistent memory and retrieve useful state |
-| 18 | `PrefixCacheScene` | Prefix reuse versus a middle-context edit |
-| 19 | `CacheBlendScene` | Multiple cached chunks and selective recomputation |
-| 22 | `CLMContextEditScene` | Model edits a context file and synchronizes live context |
-| 29 | `SuffixCacheReuseScene` | Standard prefix reuse versus SCR |
-| 34 | `OSAnalogyScene` | Complete 10-row OS → agent-system analogy |
+| 6 | `ContextDimensionsScene` (optional) | Three presenter-defined dimensions: information, policy, control |
+| 10 | `VirtualMemoryScene` | Move detail out of live context and retrieve it back |
+| 19 | `PrefixCacheScene` | Prefix reuse versus a middle-context edit |
+| 20 | `CacheBlendScene` | Multiple cached chunks and selective recomputation |
+| 23 | `CLMContextEditScene` | Model edits a context file and synchronizes live context |
+| 32 | `SuffixCacheReuseScene` | Standard prefix reuse versus SCR |
+| 37 | `OSAnalogyScene` | Complete OS → agent-system analogy immediately before the final thesis |
 
 ### Rendering
 

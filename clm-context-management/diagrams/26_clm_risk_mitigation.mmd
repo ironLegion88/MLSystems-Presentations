@@ -1,0 +1,27 @@
+%% Context Atlas · New Slide 35 · distinguish source-backed risk from proposed mitigation
+flowchart LR
+  subgraph RISKS[Risk / evidence]
+    direction TB
+    R1[Context loss]
+    R2[Persistent injection]
+    R3[Approximate cache reuse]
+    R4[Metric / deployment gap]
+    R5[Auditability / reward hacking]
+  end
+  subgraph MITIGATIONS[Proposed mitigations · require evaluation]
+    direction TB
+    M1[Immutable evidence store]
+    M2[Provenance + least privilege]
+    M3[Adaptive reuse + exact fallback]
+    M4[Latency / cost / energy metrics]
+    M5[Versioned diffs + success-gated reward]
+  end
+  R1 --> M1
+  R2 --> M2
+  R3 --> M3
+  R4 --> M4
+  R5 --> M5
+  classDef risk fill:#F4E1DC,stroke:#C15D4B,color:#332F2B,stroke-width:1.5px
+  classDef mitigation fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px,stroke-dasharray:5 3
+  class R1,R2,R3,R4,R5 risk
+  class M1,M2,M3,M4,M5 mitigation

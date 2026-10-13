@@ -224,7 +224,7 @@ class ScalingComparisonScene(Scene):
 
 
 class VirtualMemoryScene(Scene):
-    """Slide 9: information moves between active context and persistent memory."""
+    """Slide 10: information moves between active context and persistent memory."""
     def construct(self):
         section_title(self, "Treat context as a working set", "Virtual context management: keep the active state useful and bounded")
         live = RoundedRectangle(corner_radius=0.14, width=8.9, height=1.35,
@@ -266,7 +266,7 @@ class VirtualMemoryScene(Scene):
 
 
 class PrefixCacheScene(Scene):
-    """Slide 18: common prefix reuse versus a middle-context edit."""
+    """Slide 19: common prefix reuse versus a middle-context edit."""
     def construct(self):
         section_title(self, "Prefix caching has a structural assumption", "Reuse stops at the first mismatch")
         before = label("Previous context", 20, INK, weight="MEDIUM").move_to(UP*2.35)
@@ -290,7 +290,7 @@ class PrefixCacheScene(Scene):
 
 
 class CacheBlendScene(Scene):
-    """Slide 19: reuse cached retrieved chunks with selective recomputation."""
+    """Slide 20: reuse cached retrieved chunks with selective recomputation."""
     def construct(self):
         section_title(self, "CacheBlend: context is not always one prefix", "RAG chunks may be reusable even when they occur in different positions")
         chunks = VGroup()
@@ -332,7 +332,7 @@ class CacheBlendScene(Scene):
 
 
 class CLMContextEditScene(Scene):
-    """Slide 22: illustrate context as a mutable file."""
+    """Slide 23: illustrate context as a mutable file."""
     def construct(self):
         section_title(self, "Context becomes an editable file", "Illustrative view of the CLM abstraction")
         # file surface
@@ -379,7 +379,7 @@ class CLMContextEditScene(Scene):
 
 
 class SuffixCacheReuseScene(Scene):
-    """Slide 29: standard prefix reuse vs. Suffix Cache Reuse."""
+    """Slide 32: standard prefix reuse vs. Suffix Cache Reuse."""
     def construct(self):
         section_title(self, "Suffix Cache Reuse", "Reuse surviving suffix state after a context edit")
         # original sequence
@@ -410,7 +410,7 @@ class SuffixCacheReuseScene(Scene):
 
 
 class OSAnalogyScene(Scene):
-    """Slide 34: full OS analogy recap after the final thesis slide."""
+    """Slide 37: full OS analogy recap immediately before the final thesis slide."""
     def construct(self):
         section_title(self, "The complete OS analogy", "An organizing analogy for the emerging context runtime")
         # three column headers
@@ -448,3 +448,31 @@ class OSAnalogyScene(Scene):
         foot.to_edge(DOWN, buff=0.18)
         self.play(Write(foot), run_time=0.5)
         self.wait(1.2)
+
+
+class ContextDimensionsScene(Scene):
+    """Optional extra asset for updated Slide 6: what / how / where dimensions."""
+    def construct(self):
+        section_title(self, "Three dimensions of context", "A presenter-defined framework: information, policy, and control")
+        data = [
+            ("WHAT?", "Information", "RAG · Memory · Skills", TEAL_PALE, TEAL),
+            ("HOW?", "Policy", "Inspect · Edit · Compress", VIOLET_PALE, VIOLET),
+            ("WHERE?", "Control", "Harness · CLM · Runtime", BLUE_PALE, BLUE),
+        ]
+        cards = VGroup()
+        for tag, title, body, fill, stroke in data:
+            r = RoundedRectangle(corner_radius=0.12, width=3.55, height=2.5,
+                                 stroke_color=stroke, stroke_width=1.5,
+                                 fill_color=SURFACE, fill_opacity=1)
+            t = label(tag, 19, stroke, weight="SEMIBOLD").move_to(r.get_top()+DOWN*0.38)
+            h = label(title, 25, INK, weight="MEDIUM").move_to(r.get_center()+UP*0.15)
+            b = label(body, 15, MUTED).move_to(r.get_center()+DOWN*0.47)
+            cards.add(VGroup(r,t,h,b))
+        cards.arrange(RIGHT, buff=0.35).move_to(DOWN*0.15)
+        self.play(LaggedStart(*[FadeIn(c, shift=UP*0.08) for c in cards], lag_ratio=0.18), run_time=1.0)
+        for c in cards:
+            self.play(Indicate(c, color=OCHRE, scale_factor=1.02), run_time=0.28)
+        note = label("These dimensions interact; they are not the same design decision.", 20, INK, weight="MEDIUM")
+        note.to_edge(DOWN, buff=0.32)
+        self.play(Write(note), run_time=0.5)
+        self.wait(0.6)

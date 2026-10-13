@@ -1,56 +1,67 @@
-# Context Atlas — slide-wise asset map
+# Context Atlas — updated slide-by-slide asset map
 
-**Locked numbering:** Slides 1–33 remain as in the storyboard. Slide 34 is the new complete OS analogy immediately after “What exactly are we scaling?”. Bibliography slides move to 35–36.
+**Updated numbering: 40 slides. Original coverage preserved, four new slides added, and the OS analogy now precedes the final thesis.**
 
-Legend:
-- **CREATE** = original diagram, chart, animation or layout made for this deck.
-- **RECREATE** = redraw the concept in the Context Atlas visual system; cite the source.
-- **USE AS-IS (CROP)** = place a figure/panel from the source paper with attribution; do not recolor the data or change its meaning.
-- **OPTIONAL / BACKUP** = collect for source verification or Q&A, not required in the main slide.
-- **TEXT ONLY** = no external asset required.
+New slides: **6** (Three dimensions of context), **24** (CLM operational architecture), **27** (experimental setup), **35** (failure modes and mitigation proposals).
 
-| Slide | Asset(s) | Action | Source / file mapping |
-|---:|---|---|---|
-| 1 | Warm title slide; context-file motif | CREATE | Native slide shapes; palette in `README.md` |
-| 2 | Agent loop + accumulating context document | CREATE as Manim | `manim/context_atlas_scenes.py` → `ContextAccumulationScene`; optional `mermaid/01_agent_loop.mmd` |
-| 3 | “Lost in the Middle” U-shaped performance plot | USE AS-IS (CROP) | Liu et al., Figure 1 or a clear relevant plot crop; official open paper: https://aclanthology.org/2024.tacl-1.9/ |
-| 4 | “How do we make ML computation scale?” vs “What exactly are we scaling?” | CREATE as Manim | `ScalingComparisonScene`; optional static backup via Slide 15/21 diagrams |
-| 5 | Information / inference / control budgets | CREATE | Native three-column layout; no external image |
-| 6 | Introductory OS mapping (CPU, working set, storage, scheduler) | CREATE | Native PowerPoint table or shapes; keep shorter than Slide 34 |
-| 7 | RAG pipeline | RECREATE | `mermaid/02_rag_pipeline.mmd`; cite Lewis et al. (2020), https://arxiv.org/abs/2005.11401. Do not copy the original figure layout. |
-| 8 | RAG knowledge vs evolving agent state | CREATE / RECREATE | `mermaid/03_rag_vs_agent_state.mmd` |
-| 9 | Virtual-memory analogy; move detail out of and back into context | CREATE as Manim | `VirtualMemoryScene`; optional `mermaid/04_virtual_memory.mmd`; source concept: MemGPT, https://arxiv.org/abs/2310.08560 |
-| 10 | MemoryOS hierarchy | RECREATE | `mermaid/05_memoryos_hierarchy.mmd`; source paper https://aclanthology.org/2025.emnlp-main.1318/ |
-| 11 | Context policy outcomes: retain / summarize / offload / evict | CREATE / RECREATE | `mermaid/06_context_policy.mmd` |
-| 12 | Fixed harness → constrained actions → model-managed context | CREATE / RECREATE | `mermaid/07_autonomy_spectrum.mmd`; cite CLM related-work section: https://arxiv.org/abs/2609.37725 |
-| 13 | Recursive Language Models: inspect large external input through an environment | RECREATE | `mermaid/08_rlm_external_input.mmd`; source https://arxiv.org/abs/2512.24601 |
-| 14 | RAG, MCP, Skills as distinct context/capability sources | CREATE / RECREATE | `mermaid/09_context_supply_chain.mmd`; official MCP docs https://modelcontextprotocol.io/ ; Agent Skills https://agentskills.io/ |
-| 15 | Single model call vs stateful agent program | RECREATE | `mermaid/10_agent_program.mmd`; optionally borrow workflow vocabulary from https://www.anthropic.com/engineering/building-effective-agents |
-| 16 | SGLang frontend/interpreter/runtime system architecture | USE AS-IS (CROP) for Figure 1; add custom callouts | Official NeurIPS paper PDF: https://proceedings.neurips.cc/paper_files/paper/2024/file/724be4472168f31ba1c9ac630f15dec8-Paper-Conference.pdf ; optional simplified companion `mermaid/11_sglang_runtime.mmd` |
-| 17 | PagedAttention KV-cache blocks / logical-to-physical mapping | USE AS-IS (CROP) from Figure 5 (non-contiguous KV blocks); Figure 1 is an optional overview of KV-cache allocation/throughput, not the block-mapping figure | vLLM paper https://arxiv.org/abs/2309.06180 ; supporting explainer https://vllm-project.github.io/2023/06/20/vllm.html |
-| 18 | Prefix-cache hit vs middle edit; mismatch marks recompute boundary | CREATE as Manim | `PrefixCacheScene`; optional static `mermaid/13_prefix_cache.mmd` |
-| 19 | CacheBlend: reuse cached states from multiple chunks + selective recomputation | CREATE as Manim; collect original figure as optional reference | `CacheBlendScene`; `mermaid/14_cacheblend.mmd`; paper page https://www.microsoft.com/en-us/research/publication/you-only-prefill-once-combining-cached-knowledge-for-large-language-model-serving-with-cacheblend/ |
-| 20 | Dark CLM reveal | CREATE | Typography only; no external image |
-| 21 | Standard append-only context equation vs CLM context transformation | CREATE | Typeset equations in slide software; notation from CLM paper, https://arxiv.org/abs/2609.37725 |
-| 22 | Context-file editing and synchronization | CREATE as Manim | `CLMContextEditScene`; static alternative `mermaid/15_clm_context_file.mmd` |
-| 23 | ContextBench task taxonomy + empirical results | RECREATE task cards; USE AS-IS (CROP) for the bottom accuracy-vs-context-pressure charts in CLM Figure 2 if readable | CLM Figure 2, https://arxiv.org/pdf/2609.37725 (PDF printed page 4); static taxonomy in `mermaid/16_contextbench.mmd` |
-| 24 | Qualitative examples: tracker and reusable compaction function | USE AS-IS (CROP) selected panels from CLM Figure 3, preferably panels (a) and (d); add deck-style labels without altering content | CLM Figure 3, https://arxiv.org/pdf/2609.37725 (PDF printed page 5) |
-| 25 | Accuracy versus prefix-reuse FLOPs on coding/deep research benchmarks | USE AS-IS (CROP) CLM Figure 5's three scatter plots; add the metric interpretation in custom text | CLM Figure 5, https://arxiv.org/pdf/2609.37725 (PDF printed page 7) |
-| 26 | Instruction → evolved skill → learned policy | CREATE / RECREATE | `mermaid/17_context_learning.mmd`; use numbers from CLM paper Table 2 / Section 5.2 with context labels |
-| 27 | Multiple context files and shared orchestration tracker | RECREATE | `mermaid/18_multiagent_context.mmd`; optional CLM Figure 3(a) as an example already used on Slide 24 |
-| 28 | The same edit causing standard prefix re-prefill | CREATE | Reuse visual language from `PrefixCacheScene`; do not introduce a new diagram style |
-| 29 | Standard prefix reuse vs Suffix Cache Reuse | CREATE as Manim; original source figure for backup | `SuffixCacheReuseScene`; optional source: CLM Figure 4 / Appendix Figure 12, https://arxiv.org/pdf/2609.37725 |
-| 30 | Untrusted tool/document content → context → action / validation boundary | RECREATE | `mermaid/20_security_boundary.mmd`; AgentDojo https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html ; Skills injection study https://arxiv.org/abs/2510.26328 |
-| 31 | “Established by paper” vs “still open” evidence/limitations panel | CREATE | Native two-column slide; no external image |
-| 32 | Master context-runtime architecture | RECREATE | `mermaid/21_context_runtime.mmd`; make final production version native vectors if Mermaid is too dense |
-| 33 | Dark final thesis: model computation → stateful computation | CREATE | Typography and one loop motif; no external image |
-| 34 | Complete OS analogy table, immediately after Slide 33 | CREATE as Manim or native table | `OSAnalogyScene`; optional `mermaid/22_os_analogy_slide34.mmd` if the renderer stays legible |
-| 35 | Research references: RAG / long context / memory / RLM / CLM | TEXT ONLY | Full citations + clickable URLs |
-| 36 | Research references: SGLang / PagedAttention / CacheBlend / AgentDojo / MCP / Skills | TEXT ONLY | Full citations + clickable URLs |
+Epistemic labels: `PAPER CLAIM / RESULT`, `PAPER MECHANISM`, `PAPER EVALUATION`, `AUTHOR-ACKNOWLEDGED LIMITATION`, `PRESENTER ANALYSIS`, `PROPOSAL / OPEN QUESTION`, `SOURCE-BACKED FACT`, and `PRESENTER SYNTHESIS`. Paper claims are attributed; presenter analyses and proposed mitigations are explicitly labeled.
+
+| Slide | Title | Asset | Action | Source / file mapping |
+|---:|---|---|---|---|
+| 1 | From RAG to Context Language Models | Title slide/context-file motif | CREATE | Native PowerPoint vector shapes |
+| 2 | A task is longer than a prompt | Context accumulation + agent loop | CREATE / Manim | ContextAccumulationScene; mermaid/01_agent_loop.mmd |
+| 3 | The context window is not memory | Lost in the Middle empirical plot | USE AS-IS (CROP) | Liu et al. Figure 1; https://aclanthology.org/2024.tacl-1.9/ |
+| 4 | How do we make ML computation scale? | Classical ML vs agentic scaling comparison | CREATE / Manim | ScalingComparisonScene |
+| 5 | Context has three budgets | Three context budgets | CREATE | Native PowerPoint panels |
+| 6 | Three dimensions of context | Three dimensions of context | CREATE / Mermaid optional / Manim optional | mermaid/23_context_dimensions.mmd; ContextDimensionsScene |
+| 7 | Treat context as a working set | Introductory OS mapping / working set | CREATE | Native PowerPoint diagram |
+| 8 | RAG separates model parameters from external knowledge | RAG pipeline | RECREATE | mermaid/02_rag_pipeline.mmd; https://arxiv.org/abs/2005.11401 |
+| 9 | Knowledge is retrieved; state is maintained | Knowledge vs evolving agent state | CREATE / RECREATE | mermaid/03_rag_vs_agent_state.mmd |
+| 10 | MemGPT treats limited context like a memory hierarchy | MemGPT virtual memory | CREATE / Manim | VirtualMemoryScene; https://arxiv.org/abs/2310.08560 |
+| 11 | Memory can be organized into multiple timescales | MemoryOS hierarchy | RECREATE | mermaid/05_memoryos_hierarchy.mmd; https://aclanthology.org/2025.emnlp-main.1318/ |
+| 12 | Memory requires a policy | Context policy outcomes | CREATE / RECREATE | mermaid/06_context_policy.mmd |
+| 13 | Context-management autonomy is increasing | Context autonomy spectrum | CREATE / RECREATE | mermaid/07_autonomy_spectrum.mmd |
+| 14 | Recursive Language Models inspect before loading | RLM external inspection | RECREATE | mermaid/08_rlm_external_input.mmd; https://arxiv.org/abs/2512.24601 |
+| 15 | The context manager needs interfaces to the outside world | RAG, MCP, Skills supply chain | CREATE / RECREATE | mermaid/09_context_supply_chain.mmd; https://modelcontextprotocol.io/; https://agentskills.io/ |
+| 16 | An agent is a program, not a single model call | Single call vs agent program | RECREATE | mermaid/10_agent_program.mmd |
+| 17 | SGLang: efficiently execute LLM programs | SGLang system architecture | USE AS-IS (CROP) | SGLang Figure 1; NeurIPS 2024 proceedings |
+| 18 | The KV cache is a memory-management problem | PagedAttention KV-cache block mapping | USE AS-IS (CROP) | PagedAttention Figure 5; https://arxiv.org/abs/2309.06180 |
+| 19 | Prefix caching has a structural assumption | Prefix cache vs middle edit | CREATE / Manim | PrefixCacheScene; mermaid/13_prefix_cache.mmd |
+| 20 | CacheBlend: reuse context that is not one prefix | CacheBlend chunk reuse | CREATE / Manim | CacheBlendScene; mermaid/14_cacheblend.mmd |
+| 21 | What if the model managed its own context? | CLM reveal | CREATE | Typography + context file motif |
+| 22 | The central abstraction is a different state transition | Standard LM vs CLM equations | CREATE | Typeset equation using CLM paper formalization |
+| 23 | One concrete implementation: mirror the context into a file | Context-file editing | CREATE / Manim | CLMContextEditScene; mermaid/15_clm_context_file.mmd |
+| 24 | CLM operationally: model, interface, and runtime | CLM operational model/interface/runtime | CREATE / Mermaid optional | mermaid/24_clm_operational_stack.mmd |
+| 25 | ContextBench: evaluate context management directly | ContextBench tasks and plots | RECREATE task cards + USE AS-IS (CROP) charts | CLM Figure 2; https://arxiv.org/html/2609.37725 |
+| 26 | The model can invent its own context structures | Qualitative trackers / internal notes / compaction function | USE AS-IS (CROP) | CLM Figure 3 selected panels; https://arxiv.org/html/2609.37725 |
+| 27 | What do the experiments actually compare? | CLM experiment setup and controls | CREATE / Mermaid optional | mermaid/25_clm_evaluation_design.mmd; CLM Sections 5.1 and Appendix E |
+| 28 | CLM reports a better accuracy–compute frontier on several tasks | CLM accuracy-compute comparison | USE AS-IS (CROP) | CLM Figures 5 and 8 (coding/deep-research Pareto plots and EdgeBench result); https://arxiv.org/html/2609.37725 |
+| 29 | Context management can be steered, evolved, or trained | Steering, skill evolution, RL | CREATE / RECREATE | mermaid/17_context_learning.mmd; CLM Sections 4.2 and 5.2 |
+| 30 | Orchestration state can live in context files | Multi-agent context files / tracker | RECREATE | mermaid/18_multiagent_context.mmd; CLM Figure 3(a) |
+| 31 | The model can optimize context while the runtime pays for edits | Edited context creates serving cost | CREATE | Reuse PrefixCacheScene visual language |
+| 32 | Suffix Cache Reuse: adapt the runtime | Suffix Cache Reuse | CREATE / Manim | SuffixCacheReuseScene; mermaid/19_standard_vs_scr.mmd |
+| 33 | If context persists, untrusted instructions may persist with it | Persistent prompt injection / controls | RECREATE | mermaid/20_security_boundary.mmd; CLM discussion; AgentDojo |
+| 34 | What has CLM established—and what remains open? | What CLM establishes vs open questions | CREATE | Native two-column evidence/limitations panels |
+| 35 | Failure modes—and what a system could do about them | CLM risks and mitigation proposals | CREATE / Mermaid optional | mermaid/26_clm_risk_mitigation.mmd |
+| 36 | The model is one component of a larger state-management system | Master context runtime | RECREATE | mermaid/21_context_runtime.mmd |
+| 37 | The LLM is the CPU; context is the working set | Complete OS analogy | CREATE / Manim optional | OSAnalogyScene; mermaid/22_os_analogy_slide37.mmd |
+| 38 | What exactly are we scaling? | Final thesis: what exactly are we scaling? | CREATE | Typography and return to stateful-computation motif |
+| 39 | Research foundations · Context and memory | References: context/memory | TEXT ONLY | Source links on slide + speaker notes |
+| 40 | Research foundations · Execution and reliability | References: execution/reliability | TEXT ONLY | Source links on slide + speaker notes |
 
 ## Figure-use policy
 
-- The **main deck** will reuse only the figures where original experimental evidence is valuable and hard to redraw faithfully: *Lost in the Middle* Figure 1, SGLang Figure 1, PagedAttention's block-mapping figure, CLM Figure 2's charts, CLM Figure 3 selected qualitative panels, and CLM Figure 5's comparison plots.
-- Concepts such as RAG, MemGPT, MemoryOS, RLM, context policy, agent loops, multi-agent file architecture, and the context runtime will be **redrawn** in the Context Atlas visual language.
-- CLM Figure 4 / Appendix Figure 12 and CacheBlend Figure 1 should be collected for technical cross-checking. Since Slides 18, 19, and 29 have dedicated Manim animations, those originals are backup/reference assets unless the final slides need a small source inset.
-- For source figure reuse, preserve its scientific data, axes, legend, and conclusion. Cropping whitespace is fine; changing colors or removing qualifiers from a plotted result is not. Place a visible citation directly beside each cropped figure. Check each paper's reuse terms before distributing the final deck beyond the classroom.
+- **Use original figures where empirical evidence matters:** *Lost in the Middle* Figure 1; SGLang Figure 1; PagedAttention block mapping; CLM Figure 2, selected CLM Figure 3 panels, and CLM Figure 5 / result plots.
+- **Recreate in Context Atlas style:** RAG, memory hierarchy, RLM, context supply chain, agent loops, multi-agent architecture, risk/mitigation matrix, and the master context runtime.
+- **Generate with Manim:** context accumulation, scaling comparison, virtual memory, prefix cache edit, CacheBlend, CLM context editing, Suffix Cache Reuse, OS analogy. `ContextDimensionsScene` is an optional new asset for Slide 6.
+- The new Mermaid sources 23–26 are editable optional diagram companions for Slides 6, 24, 27, and 35. Native PowerPoint panels may remain preferable if the render is clearer.
+- Preserve figure axes, units, legends, and experimental conditions. Cite each source figure adjacent to the visual; do not redraw measured data from memory.
+
+## Claim/proposal labeling
+
+- `PAPER CLAIM / RESULT`: measured or explicitly stated by a cited work. State the setting and metric.
+- `PAPER MECHANISM`: architecture, equations, or method described by a paper.
+- `AUTHOR-ACKNOWLEDGED LIMITATION`: a limitation or risk identified by the authors.
+- `PRESENTER ANALYSIS`: your inference, synthesis, or critical reading, with supporting mechanism/citation when applicable.
+- `PROPOSAL / OPEN QUESTION`: an unvalidated mitigation or empirical question; specify the test required.
+- Where a slide mixes these categories, use secondary in-panel labels so a slide-level badge does not imply that every statement has the same epistemic status.
