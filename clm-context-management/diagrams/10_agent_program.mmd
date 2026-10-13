@@ -1,0 +1,15 @@
+%% Slide 15 — a stateful agent program. Horizontal feedback path avoids tall layouts.
+flowchart LR
+    P[Plan] --> L(LLM call)
+    L --> T[Tool execution]
+    T --> O[Observation]
+    O --> U[Update state]
+    U --> L
+    W[Parallel workers] <--> P
+    W --> U
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef tools fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class L model
+    class U context
+    class T,O,W tools

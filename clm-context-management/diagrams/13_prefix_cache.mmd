@@ -1,0 +1,17 @@
+%% Slide 18 — prefix reuse stops at first mismatch.
+flowchart LR
+    subgraph OLD[Previous context]
+      direction LR
+      A[A] --> B[B] --> C[C] --> D[D] --> E[E]
+    end
+    subgraph NEW[Edited context]
+      direction LR
+      A2[A] --> B2[B] --> X[X] --> D2[D] --> E2[E]
+    end
+    A -. match .-> A2
+    B -. match .-> B2
+    X -. first mismatch .-> D2
+    classDef reused fill:#E5EDDF,stroke:#64865B,color:#332F2B,stroke-width:1.5px
+    classDef changed fill:#F4E1DC,stroke:#C15D4B,color:#332F2B,stroke-width:1.5px
+    class A,B,C,D,E,A2,B2 reused
+    class X,D2,E2 changed

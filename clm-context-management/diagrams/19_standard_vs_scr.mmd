@@ -1,0 +1,14 @@
+%% Slide 29 — split strategies horizontally to fit the slide.
+flowchart LR
+    subgraph STD[Standard prefix reuse]
+      direction TB
+      S1[Reuse A] --> S2[Prefill B′] --> S3[Re-prefill C]
+    end
+    subgraph SCR[Suffix Cache Reuse]
+      direction TB
+      R1[Reuse A] --> R2[Prefill B′] --> R3[Reuse cached C]
+    end
+    classDef reused fill:#E5EDDF,stroke:#64865B,color:#332F2B,stroke-width:1.5px
+    classDef compute fill:#F4E1DC,stroke:#C15D4B,color:#332F2B,stroke-width:1.5px
+    class S1,R1,R3 reused
+    class S2,S3,R2 compute

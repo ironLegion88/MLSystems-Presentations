@@ -1,0 +1,16 @@
+%% Slide 30 — trust boundary for persistent context.
+flowchart LR
+    U[Untrusted doc / tool output] --> V{Validate provenance / trust}
+    V -->|trusted or sanitized| C[Context manager]
+    V -->|malicious / uncertain| Q[Quarantine / omit]
+    C --> L(LLM / CLM)
+    L --> A[Action request]
+    A --> P{Policy / permission check}
+    P -->|allowed| X[Execute tool]
+    P -->|sensitive| H[Human approval]
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef risk fill:#F4E1DC,stroke:#C15D4B,color:#332F2B,stroke-width:1.5px
+    class C context
+    class L model
+    class U,Q,H risk

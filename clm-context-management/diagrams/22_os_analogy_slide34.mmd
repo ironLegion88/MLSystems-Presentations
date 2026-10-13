@@ -1,0 +1,37 @@
+%% Slide 34 — optional visual equivalent to the native 3-column comparison table.
+%% Keep only 6 rows if rendering at standard presentation size; full 8-row table may be better natively.
+flowchart LR
+    subgraph OS[Computer systems]
+      direction TB
+      O1[CPU]
+      O2[Working set]
+      O3[RAM / disk]
+      O4[Page replacement]
+      O5[Cache]
+      O6[System calls]
+      O7[Scheduler]
+      O8[Memory protection]
+    end
+    subgraph AG[Agent systems]
+      direction TB
+      A1[LLM inference]
+      A2[Live context]
+      A3[Fast / persistent memory]
+      A4[Select / summarize / evict]
+      A5[KV-cache reuse]
+      A6[Tools / MCP]
+      A7[Agent runtime]
+      A8[Provenance / permissions]
+    end
+    O1 --- A1
+    O2 --- A2
+    O3 --- A3
+    O4 --- A4
+    O5 --- A5
+    O6 --- A6
+    O7 --- A7
+    O8 --- A8
+    classDef blue fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.3px
+    classDef teal fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.3px
+    class OS blue
+    class AG teal

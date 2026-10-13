@@ -1,0 +1,15 @@
+%% Slide 11 — policy outcomes; deliberately broad and horizontal.
+flowchart LR
+    P[Context pressure] --> D{Policy decision}
+    D --> R[Retain]
+    D --> S[Summarize]
+    D --> O[Offload]
+    D --> E[Evict]
+    O --> X[(External store)]
+    X -. later retrieval .-> R
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef risk fill:#F4E1DC,stroke:#C15D4B,color:#332F2B,stroke-width:1.5px
+    class P,D context
+    class X store
+    class E risk

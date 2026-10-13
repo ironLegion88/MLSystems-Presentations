@@ -1,0 +1,10 @@
+%% Slide 17 — the KV cache is a computation-reuse store.
+flowchart LR
+    T[Processed tokens] --> A[Transformer layers]
+    A --> K[(KV cache)]
+    K -->|reuse prior states| G[Next-token generation]
+    G -->|new token| A
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    class A,G model
+    class K store

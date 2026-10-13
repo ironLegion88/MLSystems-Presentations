@@ -1,0 +1,13 @@
+%% Slide 12 — increasing autonomy from left to right.
+flowchart LR
+    A[Harness-scheduled policy] --> B[Model chooses fixed actions]
+    B --> C[Model edits live context]
+    A -. fixed thresholds .-> A1[Summarize / truncate]
+    B -. bounded action set .-> B1[Compact / retrieve / offload]
+    C -. general edit interface .-> C1[Rewrite / reorder / define procedures]
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef policy fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class A,A1 context
+    class B,B1 model
+    class C,C1 policy

@@ -1,0 +1,15 @@
+%% Slide 2 — Agent loop. Landscape: keep the feedback loop beside context state.
+flowchart LR
+    A[Plan] --> B(LLM call)
+    B --> C[Tool execution]
+    C --> D[Observation]
+    D --> E[Update agent state]
+    E --> B
+    E -. context manager .-> F[(Context state)]
+    F -. selected working set .-> B
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef tools fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class B model
+    class F context
+    class C,D tools

@@ -1,0 +1,15 @@
+%% Slide 19 — multiple retrieved chunks can carry reusable states.
+flowchart LR
+    A[Chunk A] --> CA[(Cached KV A)]
+    B[Chunk B] --> CB[(Cached KV B)]
+    C[Chunk C] --> CC[(Cached KV C)]
+    CA --> F[Selective fusion / recomputation]
+    CB --> F
+    CC --> F
+    F --> N[Combined prompt context]
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef tools fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class A,B,C,N context
+    class CA,CB,CC store
+    class F tools

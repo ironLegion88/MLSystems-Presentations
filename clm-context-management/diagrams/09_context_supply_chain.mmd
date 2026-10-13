@@ -1,0 +1,18 @@
+%% Slide 14 — three distinct sources of context and capability.
+flowchart LR
+    subgraph SOURCES[Acquire information and capability]
+      direction TB
+      R[RAG / external data]
+      M[MCP / tools and systems]
+      S[Skills / procedural instructions]
+    end
+    SOURCES --> C[Context assembly / management]
+    C --> L(LLM)
+    L --> A[Action / new observation]
+    A --> C
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef tools fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    class R,C context
+    class M,A tools
+    class S store

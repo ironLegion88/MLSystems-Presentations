@@ -1,0 +1,10 @@
+%% Slide 23 — use as a small taxonomy. Prefer a custom 2x2 layout in final slides.
+flowchart LR
+    N[Needle Retention<br/>verbatim preservation]
+    S[Sudoku Sketchpad<br/>in-place edits]
+    K[KV Store<br/>offload + exact retrieval]
+    L[Log Triage<br/>remove noise, keep evidence]
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    class N,S context
+    class K,L store

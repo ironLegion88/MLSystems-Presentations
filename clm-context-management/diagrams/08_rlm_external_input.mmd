@@ -1,0 +1,13 @@
+%% Slide 13 — RLM asks what to inspect, not how the live context is rewritten.
+flowchart LR
+    X[(Huge external input)] --> E[REPL / environment]
+    E --> I[Inspect a snippet]
+    I --> L(LLM reasoning)
+    L -->|need more evidence| E
+    L --> C[Append useful observation to live context]
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    class I,C context
+    class X,E store
+    class L model

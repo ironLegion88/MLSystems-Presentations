@@ -1,0 +1,33 @@
+%% Slide 32 — master synthesis. Prefer a custom native slide if Mermaid creates a dense figure.
+flowchart LR
+    subgraph ACQUIRE[Acquire]
+      direction TB
+      R[RAG / external data]
+      M[MCP / tools]
+      S[Skills]
+    end
+    subgraph MANAGE[Manage]
+      direction TB
+      MM[Memory]
+      E[Edit / compress]
+      P[Persist / retrieve]
+    end
+    subgraph SERVE[Serve]
+      direction TB
+      SG[SGLang runtime]
+      KV[KV cache]
+      SCR[CacheBlend / SCR]
+    end
+    ACQUIRE --> MANAGE --> SERVE --> LC[Live context] --> L(LLM)
+    L --> A[Action / observation] --> MANAGE
+    SAFE[Trust / evaluation] -. applies across layers .- ACQUIRE
+    SAFE -. .- MANAGE
+    SAFE -. .- SERVE
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef tools fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class R,E,LC context
+    class L,SG model
+    class MM,P,KV store
+    class M,S,A,SCR tools

@@ -1,0 +1,12 @@
+%% Slide 10 — compact hierarchy; direction is intentionally left-to-right.
+flowchart LR
+    S[Short-term memory] -->|update / consolidate| M[Mid-term memory]
+    M -->|promote useful state| L[(Long-term memory)]
+    L -->|retrieve relevant detail| C[Current context]
+    C --> G(Generation)
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    class C context
+    class S,M,L store
+    class G model

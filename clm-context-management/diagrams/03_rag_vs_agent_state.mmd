@@ -1,0 +1,21 @@
+%% Slide 8 — Retrieval versus evolving agent state.
+flowchart LR
+    subgraph KNOWLEDGE[External knowledge]
+      direction TB
+      K[(Documents / corpus)] --> R[RAG retrieval]
+      R --> Q[Relevant evidence]
+    end
+    subgraph STATE[Evolving task state]
+      direction TB
+      O[Tool observations] --> S[Task ledger]
+      P[Plans / experiments] --> S
+      S --> C[Selected live context]
+    end
+    Q --> C
+    C --> L(LLM)
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    class Q,R,C context
+    class K,S store
+    class L model

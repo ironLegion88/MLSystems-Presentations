@@ -1,0 +1,14 @@
+%% Slide 26 — context strategy moves from prompt, to skill, to weights.
+flowchart LR
+    I[Instruction] --> S[Reusable skill document]
+    S --> R[Optimization / feedback loop]
+    R --> W[Learned model policy]
+    I -. steer now .-> C[Context behavior]
+    S -. reuse across tasks .-> C
+    W --> C
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    class I,C context
+    class S,R store
+    class W model

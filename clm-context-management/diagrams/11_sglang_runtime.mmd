@@ -1,0 +1,22 @@
+%% Slide 16 — simplified, not a reproduction of SGLang's full architecture.
+flowchart LR
+    P[Structured LLM program] --> F[Frontend primitives]
+    F --> R[Runtime]
+    subgraph RUNTIME[Runtime concerns]
+      direction TB
+      C[RadixAttention / cache reuse]
+      S[Scheduling / batching]
+      D[Structured decoding]
+    end
+    R --> C
+    R --> S
+    R --> D
+    C --> M[Model execution]
+    S --> M
+    D --> M
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef tools fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class F,C context
+    class M model
+    class P,R,S,D tools

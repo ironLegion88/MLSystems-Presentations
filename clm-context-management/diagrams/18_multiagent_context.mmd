@@ -1,0 +1,19 @@
+%% Slide 27 — one context file per agent and a shared coordination ledger.
+flowchart LR
+    subgraph AGENTS[Concurrent agents]
+      direction TB
+      A[Agent A] <--> CA[(ctx_A)]
+      B[Agent B] <--> CB[(ctx_B)]
+      C[Agent C] <--> CC[(ctx_C)]
+    end
+    CA --> L[(Shared tracker / ledger)]
+    CB --> L
+    CC --> L
+    L -. status / next tasks .-> A
+    L -. status / next tasks .-> B
+    L -. status / next tasks .-> C
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef tools fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class A,B,C tools
+    class CA,CB,CC,L store
