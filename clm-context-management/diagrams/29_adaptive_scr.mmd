@@ -1,0 +1,16 @@
+%% Slide 38 — proposed adaptive policy for approximate suffix reuse.
+flowchart LR
+    E[Context edit] --> D{Could earlier tokens change suffix semantics?}
+    D -->|High impact / uncertain| F[Exact re-prefill]
+    D -->|Low risk / validated| B[Bounded suffix reuse]
+    B --> V[Output / quality checks]
+    F --> V
+    V --> M[Measure accuracy + latency + FLOPs]
+    M -. recalibrate threshold .-> D
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef compute fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef safe fill:#E5EDDF,stroke:#64865B,color:#332F2B,stroke-width:1.5px
+    classDef risk fill:#F4E1DC,stroke:#C15D4B,color:#332F2B,stroke-width:1.5px
+    class E,D context
+    class F compute
+    class B,V,M safe

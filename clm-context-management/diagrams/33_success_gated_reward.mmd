@@ -1,0 +1,14 @@
+%% Slide 42 — reward task success first, then optimize efficiency among successful runs.
+flowchart LR
+    T[Agent trajectory] --> G{Task success?}
+    G -->|No| N[No efficiency bonus; inspect failure]
+    G -->|Yes| E[Reward efficiency within successful set]
+    E --> Q[Retention + safety guardrails]
+    Q --> R[Evaluate on held-out tasks]
+    R -. revise reward .-> T
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef risk fill:#F4E1DC,stroke:#C15D4B,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    class T,R context
+    class N risk
+    class G,E,Q model

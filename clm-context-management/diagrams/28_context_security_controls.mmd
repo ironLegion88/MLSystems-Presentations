@@ -1,0 +1,20 @@
+%% Slide 37 — separate trusted policy from untrusted content and editable state.
+flowchart LR
+    P[Immutable trusted policy] --> G[Context editor / policy guard]
+    U[Untrusted documents / tools] --> V{Provenance + trust validation}
+    V -->|trusted or sanitized| G
+    V -->|malicious / unclear| Q[Quarantine / omit]
+    G --> C[Versioned context update]
+    C --> L(LLM / CLM)
+    L --> A[Requested action]
+    A --> X{Permission check}
+    X -->|low risk + allowed| T[Execute in sandbox]
+    X -->|sensitive| H[Human approval]
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef risk fill:#F4E1DC,stroke:#C15D4B,color:#332F2B,stroke-width:1.5px
+    class P,G,C context
+    class L model
+    class U,Q,H risk
+    class T,X store

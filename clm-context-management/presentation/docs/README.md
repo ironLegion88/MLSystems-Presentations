@@ -1,25 +1,27 @@
-# Context Atlas — presentation asset bundle
+# Context Atlas — updated 47-slide presentation package
 
-This bundle contains **source assets and a slide-wise collection plan** for the Context Atlas ML Systems presentation. It is not a completed PowerPoint, and it does not contain downloaded/cropped paper figures.
+This bundle contains the editable source assets and documentation for the Context Atlas ML Systems presentation.
 
-## Locked slide numbering
+## Locked slide sequence
 
-- The updated deck contains 40 slides. Slides 6, 24, 27, and 35 are additions; the complete OS analogy is Slide 37, immediately before the final thesis at Slide 38. Bibliography slides are 39–40.
+- Slides 1–35: problem framing, prior context/memory systems, SGLang/cache serving, CLM proposal and results, and risk overview.
+- Slides 36–42: seven detailed CLM risk analyses, each with explicit epistemic label, mitigation proposal, and speaker-note support.
+- Slide 43: context runtime with explicit division of responsibility between the model, serving runtime, and outer system.
+- Slide 44: full OS analogy.
+- Slide 45: final thesis, “What exactly are we scaling?”
+- Slides 46–47: references appendix.
+
+The PowerPoint contains speaker scripts in notes. See `context_atlas_updated_presentation_script.md` in the complete package for the full scripts in standalone Markdown.
 
 ## Visual language
 
-- Canvas: `#FAF7F2`
-- Surface: `#FFFFFF`
-- Ochre: `#C49A6C`
-- Sand: `#E8DCCB`
-- Ink: `#332F2B`
-- Model/inference: `#426A8C`
-- Context/data flow: `#397F78`
-- Memory/persistence: `#8973A8`
-- Efficiency/cache reuse: `#64865B`
-- Risk/invalidation: `#C15D4B`
+- Canvas `#FAF7F2`; surface `#FFFFFF`; ochre `#C49A6C`; sand `#E8DCCB`; ink `#332F2B`.
+- Model/inference `#426A8C`; context/data flow `#397F78`; memory/persistence `#8973A8`; efficiency/cache reuse `#64865B`; risk/invalidation `#C15D4B`.
+- Inter for prose, IBM Plex Mono for context files and code snippets.
 
-Preferred typefaces: Inter for prose and IBM Plex Mono for context-file/code snippets. The Manim scenes can fall back to available system fonts; the preferred fonts should be installed locally to match the design best.
+## Epistemic label rules
+
+See `epistemic_labels_guide.md`. The key labels are `PAPER CLAIM / RESULT`, `PAPER MECHANISM`, `PAPER EVALUATION`, `AUTHOR-ACKNOWLEDGED LIMITATION / RISK`, `PRESENTER ANALYSIS`, `PROPOSAL / OPEN QUESTION`, `SOURCE-BACKED FACT`, and `PRESENTER SYNTHESIS`. Use explicit text labels and border style, not color alone. A source-backed risk does not make an untested mitigation source-backed.
 
 ## Contents
 
@@ -28,72 +30,53 @@ context_atlas_bundle/
 ├── README.md
 ├── slide_asset_map.md
 ├── assets_manifest.csv
-├── assets_notes/
-│   └── source_links.md
-├── manim/
-│   └── context_atlas_scenes.py
-└── mermaid/
-    ├── 01_agent_loop.mmd
-    ├── ...
-    └── 22_os_analogy_slide37.mmd
+├── epistemic_labels_guide.md
+├── assets_notes/source_links.md
+├── manim/context_atlas_scenes.py
+└── mermaid/*.mmd
 ```
 
-## Manim scenes
-
-All animations are in `manim/context_atlas_scenes.py`. Scene → slide mapping:
+## Manim scene → slide mapping
 
 | Slide | Scene | Purpose |
 |---:|---|---|
-| 2 | `ContextAccumulationScene` | Agent steps add observations; useful state is compacted |
-| 4 | `ScalingComparisonScene` | Classical ML pipeline vs stateful agentic computation |
-| 6 | `ContextDimensionsScene` (optional) | Three presenter-defined dimensions: information, policy, control |
-| 10 | `VirtualMemoryScene` | Move detail out of live context and retrieve it back |
-| 19 | `PrefixCacheScene` | Prefix reuse versus a middle-context edit |
-| 20 | `CacheBlendScene` | Multiple cached chunks and selective recomputation |
-| 23 | `CLMContextEditScene` | Model edits a context file and synchronizes live context |
+| 2 | `ContextAccumulationScene` | Agent steps accumulate observations; compact working context |
+| 4 | `ScalingComparisonScene` | Classical ML vs stateful agentic computation |
+| 6 | `ContextDimensionsScene` | WHAT / HOW / WHERE presenter framework (optional; native slide is included) |
+| 10 | `VirtualMemoryScene` | Move information to/from external memory |
+| 19 | `PrefixCacheScene` | Prefix reuse versus a middle edit |
+| 20 | `CacheBlendScene` | Cached retrieved chunks and selective recomputation |
+| 23 | `CLMContextEditScene` | CLM edits a context file and syncs it to live context |
 | 32 | `SuffixCacheReuseScene` | Standard prefix reuse versus SCR |
-| 37 | `OSAnalogyScene` | Complete OS → agent-system analogy immediately before the final thesis |
+| 44 | `OSAnalogyScene` | Complete 10-row OS → agent-system analogy |
 
-### Rendering
+### Render examples
 
-Install Manim Community Edition and its system dependencies locally. The code avoids `MathTex`/LaTeX rendering, but Manim still requires its normal rendering dependencies and FFmpeg.
-
-From the `manim/` folder, preview a scene:
+Install Manim Community Edition and its normal system dependencies first. The code was syntax-checked but not rendered in this environment because Manim CE was not installed; first renders must be inspected for fit and legibility.
 
 ```bash
-manim -pql context_atlas_scenes.py ScalingComparisonScene
+manim -pql manim/context_atlas_scenes.py ScalingComparisonScene
+manim -qh -r 1920,1080 manim/context_atlas_scenes.py ContextDimensionsScene
+manim -qh -r 1920,1080 manim/context_atlas_scenes.py OSAnalogyScene
 ```
 
-Render a slide-quality MP4:
+## Mermaid source map
+
+All diagrams are editable `.mmd` source. Render with Mermaid CLI:
 
 ```bash
-manim -qh -r 1920,1080 context_atlas_scenes.py ScalingComparisonScene
+mmdc -i mermaid/29_adaptive_scr.mmd -o adaptive_scr.svg -b '#FAF7F2'
 ```
 
-Replace `ScalingComparisonScene` with the desired class. For final versions, check that all typography fits the slide's safe area and that Inter / IBM Plex Mono are available on the rendering machine.
+Or open `https://mermaid.live/`. The sources were not rendered by Mermaid CLI in the creation environment, so inspect their output before insertion. Most diagrams use a left-to-right layout to fit widescreen slides; for the 10-row OS analogy table, the native PowerPoint layout or Manim is preferable if a Mermaid rendering becomes too dense.
 
-**Validation note:** the source was Python-syntax checked, but it was not rendered in this environment because Manim Community Edition is not installed here. Treat first renders as previews and make the usual visual-fit adjustments before final export.
+## Reused vs recreated source figures
 
-## Mermaid diagrams
+Use original paper figures for evidence where the source plot or architecture itself matters: *Lost in the Middle* Figure 1, SGLang Figure 1, PagedAttention Figure 5, CLM Figure 2, selected CLM Figure 3 panels, and CLM Figures 5/8 as mapped in `slide_asset_map.md`. Preserve figure data, axes, legends, benchmark names, model settings, and captions. Recreate conceptual diagrams such as RAG, memory hierarchy, RLM, security controls, adaptive SCR, auditability, and the context runtime in the Context Atlas style.
 
-Each `.mmd` file is a standalone diagram, named by its slide purpose. The diagrams prefer `flowchart LR` and compact `TB` subgraphs to avoid tall single-column flowcharts. They use the Context Atlas color palette.
+## Test status
 
-Render with Mermaid CLI (if installed):
-
-```bash
-mmdc -i mermaid/02_rag_pipeline.mmd -o rag_pipeline.svg -b '#FAF7F2'
-```
-
-Or paste an individual `.mmd` file into the Mermaid Live Editor: https://mermaid.live/ . Use SVG for production slides when possible. If a diagram is still too dense at projection size, recreate it as editable PowerPoint vectors rather than shrinking the text.
-
-**Validation note:** the Mermaid sources are supplied as editable text; they were not visually rendered in this environment because Mermaid CLI is not installed here. Check them in Mermaid Live Editor before production.
-
-## Figure use: source vs recreation
-
-The slide asset map distinguishes the plan:
-
-- **Use/crop from original papers:** *Lost in the Middle* Figure 1; SGLang Figure 1; the PagedAttention block-mapping figure; CLM Figure 2's charts; selected CLM Figure 3 panels; CLM Figure 5's result plots.
-- **Recreate in Context Atlas style:** RAG pipeline, MemGPT/MemoryOS conceptual diagrams, RLM, agent loop, MCP/Skills map, context-policy progression, cache edit examples, threat boundary, and master context-runtime architecture.
-- **Collect for technical checking / backup:** CacheBlend Figure 1 and CLM Figure 4 / Appendix Figure 12. The main slides use custom Manim animations for those mechanisms.
-
-For reused figures, cite immediately beside the figure and respect the paper's license/reuse terms. Never redraw data points from memory: use the original figure or the paper's reported underlying data, and keep its axes, conditions, and baseline definitions clear.
+- 47-slide PowerPoint rendered successfully and passed the slide overflow check.
+- Speaker notes were verified to exist across the deck.
+- Manim source syntax was checked; animations were not rendered here.
+- Mermaid diagrams are editable sources and should be visually checked after rendering.

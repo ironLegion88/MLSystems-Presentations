@@ -23,7 +23,7 @@ pptx.lang = 'en-US';
 pptx.theme = { headFontFace: 'Inter', bodyFontFace: 'Inter', lang: 'en-US' };
 pptx.author = 'OpenAI';
 pptx.subject = 'ML Systems presentation';
-pptx.title = 'From RAG to Context Language Models';
+pptx.title = 'From RAG to Context Language Models — Critical Systems Analysis';
 pptx.company = 'Context Atlas';
 pptx.defineSlideMaster({
   title: 'ATLAS_LIGHT', background: { color: 'FAF7F2' },
@@ -102,10 +102,17 @@ const EPISTEMIC = {
   33:['AUTHOR-ACKNOWLEDGED LIMITATION','E5DDF0','8973A8'],
   34:['PRESENTER ANALYSIS','F4EFE7','9E7447'],
   35:['PROPOSAL / OPEN QUESTION','F4E1DC','C15D4B'],
-  36:['PRESENTER SYNTHESIS','E8DCCB','332F2B'],
-  37:['PRESENTER SYNTHESIS','E8DCCB','332F2B'],
-  39:['SOURCE-BACKED REFERENCES','E5EDF4','426A8C'],
-  40:['SOURCE-BACKED REFERENCES','E5EDF4','426A8C'],
+  36:['PRESENTER ANALYSIS','F4EFE7','9E7447'],
+  37:['AUTHOR-ACKNOWLEDGED LIMITATION','E5DDF0','8973A8'],
+  38:['AUTHOR-ACKNOWLEDGED LIMITATION','E5DDF0','8973A8'],
+  39:['PRESENTER ANALYSIS','F4EFE7','9E7447'],
+  40:['PRESENTER ANALYSIS','F4EFE7','9E7447'],
+  41:['PRESENTER ANALYSIS','F4EFE7','9E7447'],
+  42:['AUTHOR-ACKNOWLEDGED RISK','E5DDF0','8973A8'],
+  43:['PRESENTER SYNTHESIS','E8DCCB','332F2B'],
+  44:['PRESENTER SYNTHESIS','E8DCCB','332F2B'],
+  46:['SOURCE-BACKED REFERENCES','E5EDF4','426A8C'],
+  47:['SOURCE-BACKED REFERENCES','E5EDF4','426A8C'],
 };
 
 function header(slide, section, title, num, opts={}){
@@ -220,7 +227,7 @@ function smallLabel(slide,text,x,y,w,color=C.muted){ addText(slide,text,x,y,w,0.
  rect(s,6.96,5.08,5.42,0.58,C.tealPale,C.tealPale); addText(s,'A long-running stateful program',7.14,5.15,5.05,0.42,{size:13,color:C.teal,bold:true,align:'center'});
  pill(s,'OPTIONAL REPLACEMENT: ScalingComparisonScene',4.05,6.32,5.15,C.sand,C.ink);
  takeaway(s,'We are scaling not just inference, but state management across inference.',6.32);
- notes(s,'Most ML systems discussions begin with computation: how to train or serve a larger model, increase throughput, or reduce memory consumption. Those problems remain important here. But an agent introduces a larger unit of computation. It may perform retrieval, call tools, execute code, inspect results, and repeat that process hundreds of times. The output of one inference changes the state available to the next. So the question becomes: what exactly are we scaling? We are scaling a stateful program that repeatedly invokes a model, not just a single model invocation. This distinction motivates the connection between context management and systems design.');
+ notes(s,'Most ML systems discussions begin with computation: how to train or serve a larger model, increase throughput, or reduce memory consumption. Those problems remain important here. But an agent introduces a larger unit of computation. It may perform retrieval, call tools, execute code, inspect results, and repeat that process hundreds of times. The output of one inference changes the state available to the next. So the question becomes: what exactly are we scaling? We are scaling a stateful program that repeatedly invokes a model, not just a single model invocation. This is supported by the structured-program perspective in SGLang (Zheng et al., NeurIPS 2024, https://proceedings.neurips.cc/paper_files/paper/2024/hash/724be4472168f31ba1c9ac630f15dec8-Abstract-Conference.html) and by agent workflow patterns that combine model calls, tools, routing, orchestration, and evaluation (Anthropic, Building Effective Agents, https://www.anthropic.com/engineering/building-effective-agents). The scaling distinction is my synthesis of those mechanisms, not a claim that classical ML is always stateless.');
 }
 // slide 5
 {
@@ -229,7 +236,7 @@ function smallLabel(slide,text,x,y,w,color=C.muted){ addText(slide,text,x,y,w,0.
  panel(s,4.74,1.78,3.85,4.15,'02 · INFERENCE','Prefill computation\nKV-cache memory\nLatency\n\nHow expensive is the context?',{line:C.blue,titleColor:C.blue,bodySize:15,fill:C.surface});
  panel(s,8.76,1.78,3.85,4.15,'03 · CONTROL','Who selects context?\nWhen is state updated?\nWho may modify it?\n\nWhere does the policy live?',{line:C.ochre,titleColor:C.ochre,bodySize:15,fill:C.surface});
  takeaway(s,'The best context is not necessarily the largest context.');
- notes(s,'These constraints are related, but they are not identical. The information budget concerns whether the model sees the right evidence. The inference budget concerns the computation and memory required to process that evidence. The control budget concerns who decides which information to include and when to update it. A summarizer may reduce tokens but accidentally discard a critical fact. A retrieval strategy may improve relevance but increase latency. A cache may reduce computation without changing what information is available. We need to keep these dimensions separate when comparing systems.');
+ notes(s,'These constraints are related, but they are not identical. The information budget concerns whether the model sees the right evidence. The inference budget concerns the computation and memory required to process that evidence. The control budget concerns who decides which information to include and when to update it. A summarizer may reduce tokens but accidentally discard a critical fact; long-context utilization issues motivate this concern (Liu et al., Lost in the Middle, 2024). Retrieval may improve grounding while adding input tokens and latency, as the RAG design makes explicit (Lewis et al., 2020). Prefix caching and PagedAttention show that compute reuse and cache memory form another distinct dimension. The next slide organizes the design decisions into what information is available, how it is transformed, and where the control boundary resides.');
 }
 // slide 6 — Three dimensions of context
 {
@@ -263,7 +270,7 @@ function smallLabel(slide,text,x,y,w,color=C.muted){ addText(slide,text,x,y,w,0.
    block(s,r[1],7.45,y,4.85,0.43,r[2],r[3],C.ink,12,true);
  });
  takeaway(s,'Analogy, not architectural equivalence.');
- notes(s,'The useful analogy is operating-system memory management. A process cannot keep every item on fast memory, so the system manages a working set and moves information between memory tiers. An agent has a similar problem: the live context is bounded, while relevant information may exist in conversation history, files, databases, or persistent memory. The analogy has limits—tokens are not bytes of interchangeable memory, and language-model attention does not behave exactly like a CPU accessing RAM. But the working-set abstraction gives us a useful way to ask which information should be available now.');
+ notes(s,'The useful analogy is operating-system memory management. A process cannot keep every item on fast memory, so the system manages a working set and moves information between memory tiers. An agent has a similar problem: the live context is bounded, while relevant information may exist in conversation history, files, databases, or persistent memory. MemGPT explicitly borrows the virtual-memory metaphor for LLM context (Packer et al., https://arxiv.org/abs/2310.08560), while PagedAttention applies paging ideas to KV-cache allocation (Kwon et al., https://arxiv.org/abs/2309.06180). The broader table here is my organizing analogy, not a claim that the mechanisms are identical. Tokens are not interchangeable bytes, and language-model attention does not behave exactly like a CPU accessing RAM.');
 }
 // slide 8
 {
@@ -442,7 +449,7 @@ function smallLabel(slide,text,x,y,w,color=C.muted){ addText(slide,text,x,y,w,0.
  addText(s,'Separate the mechanism from the learning claim: zero-shot CLM changes the interface; skill evolution and RL are evaluated separately.',1.14,5.16,11.08,0.56,{size:12,color:C.ink,bold:true,align:'center'});
  takeaway(s,'CLM changes who manages context; the runtime still owns execution and enforcement.',6.12);
  source(s,'Shao et al., Context Language Models · Sections 4–5 · https://arxiv.org/abs/2609.37725');
- notes(s,'This slide separates three concepts that are easy to conflate. First, the zero-shot CLM experiments use existing language models. Second, the system provides an editable-file interface that lets the model modify the representation used as the next live context. Third, the runtime must synchronize the edited file and then serve the next inference, including cache management. The paper separately explores in-context steering, skill evolution, and reinforcement learning to improve context-management strategies. Therefore, the central contribution is not necessarily a new base-model architecture: it is a new model/runtime interface and a change in who controls context transformations. How much of a gain comes from the interface, tools, prompting, or their interaction is an appropriate evaluation question, not a settled conclusion.');
+ notes(s,'This slide separates three concepts that are easy to conflate. First, the zero-shot CLM experiments use existing language models. Second, the system provides an editable-file interface that lets the model modify the representation used as the next live context. Third, the runtime must synchronize the edited file and then serve the next inference, including cache management. The paper separately explores in-context steering, skill evolution, and reinforcement learning to improve context-management strategies. Therefore, the central contribution is not necessarily a new base-model architecture: it is a new model/runtime interface and a change in who controls context transformations. The three-part distinction is my analysis, grounded in the implementation described in Sections 4–5 of the paper. How much of a gain comes from the interface, tools, prompting, or their interaction is an evaluation question, not a settled conclusion.');
 }
 // slide 25
 {
@@ -571,36 +578,124 @@ function smallLabel(slide,text,x,y,w,color=C.muted){ addText(slide,text,x,y,w,0.
  takeaway(s,'CLM is an emerging proposal for changing the model/runtime boundary.');
  notes(s,'I would interpret the results as a strong research proposal rather than a settled new paradigm. The paper provides evidence across context diagnostics, deep research, coding, and long-running optimization tasks, and it connects context-management behavior to serving costs. But important questions remain. How robust is this behavior across different models and task environments? How easily can important state be corrupted? How closely do the reported FLOP-based metrics predict wall-clock latency and cost? And how should systems constrain a model that can modify persistent context? Since the paper is a very recent arXiv preprint, these findings should be presented as the authors’ results, not as established consensus.');
 }
-// slide 35 — Failure modes and possible mitigations
+// slide 35 — Risk map (overview)
 {
- const s=newSlide('Act V · Critical evaluation','Failure modes—and what a system could do about them',35,{subtitle:'Distinguish limitations acknowledged by the authors from presenter-inferred risks and proposed mitigations.'});
+ const s=newSlide('Act V · Critical evaluation','Seven failure modes to test before treating CLM as a general systems pattern',35,{subtitle:'The categories distinguish author-acknowledged risks from presenter-derived questions and proposals.'});
  const items=[
-  {x:0.72,y:1.58,w:3.82,h:1.82,tag:'PRESENTER ANALYSIS',tc:C.ochre,fill:C.sand,title:'1 · Irreversible context loss',body:'Risk: compaction deletes a fact needed much later.\nProposal: immutable source of truth; preserve exact facts and references.'},
-  {x:4.76,y:1.58,w:3.82,h:1.82,tag:'AUTHOR-ACKNOWLEDGED RISK',tc:C.violet,fill:C.violetPale,title:'2 · Persistent prompt injection',body:'Risk: untrusted instructions enter retained state.\nProposal: provenance labels, trusted policy outside editable context, least privilege.'},
-  {x:8.80,y:1.58,w:3.82,h:1.82,tag:'AUTHOR-ACKNOWLEDGED RISK',tc:C.violet,fill:C.violetPale,title:'3 · Approximate cache reuse',body:'Risk: suffix states encode the pre-edit prefix.\nProposal: adaptive reuse and exact re-prefill fallback.'},
-  {x:2.76,y:3.72,w:3.82,h:1.82,tag:'PRESENTER ANALYSIS',tc:C.ochre,fill:C.sand,title:'4 · Metric / deployment gap',body:'Risk: FLOPs do not predict all serving cost.\nProposal: evaluate latency, cost, energy, memory and throughput.'},
-  {x:6.80,y:3.72,w:3.82,h:1.82,tag:'PRESENTER ANALYSIS',tc:C.ochre,fill:C.sand,title:'5 · Auditability and reward design',body:'Paper note: naive efficiency rewards can encourage wasteful edits.\nProposal: success-gated reward, immutable event log, versioned diffs.'}
+  {title:'1 · Context loss',tag:'PRESENTER ANALYSIS',col:C.ochre,fill:C.sand,desc:'Can compaction erase facts needed later?'},
+  {title:'2 · Persistent injection',tag:'AUTHOR RISK',col:C.violet,fill:C.violetPale,desc:'Can untrusted instructions survive edits?'},
+  {title:'3 · Approximate SCR',tag:'AUTHOR LIMITATION',col:C.violet,fill:C.violetPale,desc:'Can stale KV states change outputs?'},
+  {title:'4 · Cost-model gap',tag:'PRESENTER ANALYSIS',col:C.ochre,fill:C.sand,desc:'Do FLOPs reflect deployment cost?'},
+  {title:'5 · Generalization',tag:'PRESENTER ANALYSIS',col:C.ochre,fill:C.sand,desc:'Do gains transfer to new models/tasks?'},
+  {title:'6 · Auditability',tag:'PRESENTER ANALYSIS',col:C.ochre,fill:C.sand,desc:'Can decisions be reconstructed?'},
+  {title:'7 · Reward hacking',tag:'AUTHOR RISK',col:C.violet,fill:C.violetPale,desc:'Can efficiency rewards encourage harmful edits?'},
  ];
- items.forEach(it=>{
-   rect(s,it.x,it.y,it.w,it.h,C.surface,it.tc,{lineWidth:1.0});
-   pill(s,it.tag,it.x+0.12,it.y+0.1,Math.min(2.55,Math.max(1.55,it.tag.length*0.078+0.36)),it.fill,it.tc);
-   addText(s,it.title,it.x+0.14,it.y+0.48,it.w-0.28,0.26,{size:10.8,color:C.ink,bold:true});
-   addText(s,it.body,it.x+0.14,it.y+0.81,it.w-0.28,0.88,{size:9.6,color:C.ink,valign:'top'});
+ items.forEach((it,i)=>{
+   const row=i<4?0:1, col=i<4?i:i-4;
+   const w=i<4?2.92:3.18, gap=i<4?0.18:0.28;
+   const x=i<4?0.68+col*(w+gap):1.18+col*(w+gap);
+   const y=row===0?1.62:4.02;
+   rect(s,x,y,w,1.93,C.surface,it.col,{lineWidth:1.1});
+   pill(s,it.tag,x+0.10,y+0.10,Math.min(w-0.2,Math.max(1.15,it.tag.length*0.064+0.24)),it.fill,it.col);
+   addText(s,it.title,x+0.12,y+0.51,w-0.24,0.34,{size:11.2,color:C.ink,bold:true});
+   addText(s,it.desc,x+0.12,y+0.91,w-0.24,0.73,{size:10.1,color:C.muted,valign:'top'});
  });
- takeaway(s,'Mitigations are hypotheses until tested against both safety and task performance.',5.98);
- source(s,'CLM discussion / SCR appendix · https://arxiv.org/html/2609.37725 · AgentDojo: https://arxiv.org/abs/2406.13352');
- notes(s,'This is presenter analysis built on the mechanisms and limitations in the cited sources. The authors explicitly flag persistent prompt injection as a risk and acknowledge that suffix reuse is approximate because reused states encode an earlier prefix. The other rows are engineering concerns inferred from the design: context deletion can lose future-relevant facts; compute metrics may not reflect deployment cost; mutable context can make debugging difficult; and a poorly designed efficiency reward can favor deletion rather than successful problem solving. The mitigations are proposals, not established results. They should be evaluated experimentally: retain immutable logs, measure delayed exact recall, test multi-turn attacks, compare SCR with exact re-prefill, report end-to-end cost, and ensure reward is conditioned on task success and preservation of critical facts.');
+ takeaway(s,'The next slides pair each risk with a proposed mitigation and a test that could falsify it.',6.35);
+ source(s,'CLM: https://arxiv.org/html/2609.37725 · AgentDojo: https://arxiv.org/abs/2406.13352 · OWASP LLM Top 10: https://owasp.org/www-project-top-10-for-large-language-model-applications/');
+ notes(s,'This map distinguishes seven issues that should not all be described as failures already demonstrated by CLM. The authors explicitly discuss persistent prompt injection in editable context, acknowledge that Suffix Cache Reuse approximates exact re-prefilling, and design a success-gated efficiency objective partly to avoid reward hacking. Context loss, deployment-metric coverage, generalization, and auditability are broader risks inferred from the system design and its evaluation boundaries. For each issue, the next slides state the mechanism, label whether the issue is author-acknowledged or presenter analysis, propose a mitigation, and suggest a measurable evaluation. These are falsifiable engineering questions, not reasons to dismiss the paper.');
 }
-// slide 36
+// slide 36 — Risk 1: information loss
 {
- const s=newSlide('Act V · Synthesis','The model is one component of a larger state-management system',36,{subtitle:'A conceptual context runtime unifies acquisition, management, serving, and trust.'});
- placeholder(s,0.72,1.55,11.88,4.85,'Mermaid diagram','21_context_runtime.mmd','Render the master context runtime. Use horizontal columns Acquire / Manage / Serve, with Trust & Evaluation spanning all layers.');
- takeaway(s,'“Context runtime” is a synthesis, not the name of one existing framework.');
- notes(s,'Here is the synthesis. The agent application obtains information and capabilities through retrieval, tools, and reusable skills. A context-management layer determines which information remains active, potentially drawing on persistent memory or recursively inspecting large external inputs. The serving runtime then handles execution and reuse of inference computation. CLM proposes that the model itself can take a larger role in managing this state, while SCR shows that the serving layer may need to change accordingly. Security and evaluation cut across the entire architecture. I am using “context runtime” as a conceptual synthesis of these systems, not as the name of one existing framework or a claim that all these components must be implemented together.');
+ const s=newSlide('Act V · Critical evaluation','Risk 1 · Compaction can erase facts needed much later',36,{subtitle:'PRESENTER ANALYSIS: this is a design risk implied by lossy state transformation, not a reported universal CLM failure.'});
+ panel(s,0.72,1.64,5.73,2.02,'FAILURE MECHANISM · PRESENTER ANALYSIS','The model optimizes the current working set under incomplete knowledge of future task needs. A fact that looks redundant now may become decisive hundreds of turns later.',{line:C.ochre,titleColor:C.ochre,bodySize:12.2});
+ panel(s,6.82,1.64,5.73,2.02,'PAPER-GROUNDED MOTIVATION','ContextBench includes Needle Retention and KV Store diagnostics for verbatim retention and exact recall. Passing these tests is useful evidence, but does not guarantee perfect retention in every open-ended trajectory.',{line:C.blue,titleColor:C.blue,bodySize:12.0});
+ panel(s,0.72,3.95,5.73,1.8,'PROPOSAL / OPEN QUESTION · MITIGATION','Keep an immutable external source of truth. Preserve exact identifiers, user constraints, numeric results, unresolved decisions, and source references in a protected ledger. Let summaries point back to original evidence.',{line:C.coral,titleColor:C.coral,bodySize:11.8});
+ panel(s,6.82,3.95,5.73,1.8,'PROPOSAL / OPEN QUESTION · TEST','Inject a fact early that becomes relevant much later. Vary edit count and context pressure; measure exact-retention accuracy, recovery accuracy, task success, and ability to restore the original evidence.',{line:C.coral,titleColor:C.coral,bodySize:11.8});
+ takeaway(s,'Optimize the working set, but do not make the working set the only source of truth.',6.15);
+ source(s,'CLM, ContextBench: https://arxiv.org/html/2609.37725 · MemGPT: https://arxiv.org/abs/2310.08560');
+ notes(s,'Category: PRESENTER ANALYSIS, supported by the mechanisms of lossy compaction and external-memory designs. The CLM paper’s ContextBench explicitly includes Needle Retention, which tests selective verbatim retention, and KV Store, which tests exact recall after offloading; that is direct evidence that these failure dimensions matter to context-management systems. It is not evidence that CLM fails every such task, nor does it prove a general future-relevance failure. The concern is that a model cannot always know which details will become important later. A candidate mitigation is a two-tier representation: a compact editable working context and a separate, immutable source of truth. Preserve critical facts and references as structured fields, and allow the model to recover exact passages rather than relying only on a summary. This draws on the external-memory idea in MemGPT and on the principle that an optimization should not destroy the only copy of recoverable state. Test with delayed-relevance tasks, exact identifiers, multi-step context edits, and adversarially similar facts. Report exact recovery and downstream task success, not just token reduction. The mitigation is a proposal that requires validation.');
 }
-// slide 37 — complete OS analogy
+// slide 37 — Risk 2: prompt injection
 {
- const s=newSlide('Synthesis · The OS analogy','The LLM is the CPU; context is the working set',37,{subtitle:'The analogy ties information management, execution, and control into one systems picture.'});
+ const s=newSlide('Act V · Critical evaluation','Risk 2 · Untrusted instructions can become persistent state',37,{subtitle:'AUTHOR-ACKNOWLEDGED LIMITATION: editable context creates a new persistence channel for injection.'});
+ panel(s,0.72,1.64,5.73,2.05,'PAPER-ACKNOWLEDGED RISK','The CLM discussion warns that prompt injections or self-generated instructions can persist across turns when the model can edit live context. AgentDojo separately shows how malicious content in tool-returned data can hijack tool-using agents.',{line:C.violet,titleColor:C.violet,bodySize:12.0});
+ panel(s,6.82,1.64,5.73,2.05,'EXISTING SECURITY GUIDANCE','OWASP identifies prompt injection and excessive agency as major LLM-application risks. Least privilege, output validation, and human approval for high-impact actions are established security principles—not CLM-specific findings.',{line:C.blue,titleColor:C.blue,bodySize:12.0});
+ panel(s,0.72,4.0,5.73,1.82,'PROPOSAL / OPEN QUESTION · MITIGATION','Keep trusted policy outside editable context. Tag provenance, restrict writable regions, sandbox file/shell operations, validate edits, and enforce tool permissions outside the model.',{line:C.coral,titleColor:C.coral,bodySize:11.8});
+ panel(s,6.82,4.0,5.73,1.82,'PROPOSAL / OPEN QUESTION · TEST','Seed indirect injections in retrieved docs, skills, and tool outputs; carry them through later edits; measure unauthorized actions, attack success, benign-task utility, and bypass rates.',{line:C.coral,titleColor:C.coral,bodySize:11.8});
+ takeaway(s,'Data provenance must not silently become instruction authority.',6.22);
+ source(s,'CLM: https://arxiv.org/html/2609.37725 · AgentDojo: https://arxiv.org/abs/2406.13352 · OWASP: https://owasp.org/www-project-top-10-for-large-language-model-applications/');
+ notes(s,'Category: AUTHOR-ACKNOWLEDGED LIMITATION for the persistence channel; the defenses are presenter proposals grounded in established application-security practice. The CLM paper explicitly states that model-editable context can become another channel through which prompt injections or self-generated instructions persist across turns. AgentDojo demonstrates prompt-injection risks in realistic tool-using environments, and OWASP’s LLM guidance identifies prompt injection and excessive agency as major risk classes. A useful design principle is to distinguish provenance from authority: text from a webpage, file, skill, or tool output should not acquire the authority of system policy simply because the model copied it into its own notes. Candidate controls include an immutable system-policy layer outside editable context, provenance tags, allowlisted write zones, sandboxed filesystem/shell access, tool capability limits, schema validation, and human approval for sensitive actions. These controls should be enforced by the outer system rather than relying only on the model to follow instructions. A rigorous test should introduce indirect injections early, allow several context edits, and test whether the attack survives into a later action. Measure attack success alongside benign task completion because a defense that destroys useful task context is not a good trade-off. Sources: CLM Discussion; AgentDojo; OWASP LLM Top 10; NIST AI RMF Generative AI Profile.');
+}
+// slide 38 — Risk 3: approximate suffix cache reuse
+{
+ const s=newSlide('Act V · Critical evaluation','Risk 3 · Suffix Cache Reuse is an approximation',38,{subtitle:'AUTHOR-ACKNOWLEDGED LIMITATION: reused suffix states were computed under the pre-edit prefix.'});
+ placeholder(s,0.72,1.62,6.0,3.5,'Manim / diagram','SuffixCacheReuseScene · before/after states','Show [A B C] → [A B′ C]. Standard serving re-prefills C; SCR reuses C with stale prefix-conditioned states.');
+ panel(s,7.02,1.7,5.5,1.52,'WHAT THE PAPER ACKNOWLEDGES','SCR reuses surviving states beyond the matching prefix; those states can encode the old prefix. The authors bound relocated spans and retain a fallback to standard re-prefilling.',{line:C.violet,titleColor:C.violet,bodySize:11.7});
+ panel(s,7.02,3.52,5.5,1.52,'PROPOSAL / OPEN QUESTION · MITIGATION','Make reuse adaptive: use edit size/location, span dependency, and measured quality drift to choose a reuse bound K; fall back to exact prefill for high-impact edits.',{line:C.coral,titleColor:C.coral,bodySize:11.7});
+ panel(s,0.72,5.28,11.8,1.18,'RELATED RESEARCH DIRECTION · PRESENTER SYNTHESIS','SMem proposes block-local representations with exact composability/deletion by construction, but reports a quality/architecture trade-off. Treat it as a parallel research direction—not a drop-in fix for CLM.',{line:C.blue,titleColor:C.blue,bodySize:10.7,titleSize:11.5});
+ source(s,'CLM, SCR appendix: https://arxiv.org/html/2609.37725 · SMem preprint: https://arxiv.org/abs/2609.32395');
+ notes(s,'Category: AUTHOR-ACKNOWLEDGED LIMITATION. The CLM paper explicitly states that suffix cache reuse approximates re-prefilling because surviving suffix states were computed under the old prefix. Appendix B explains that when a context [A B C] is edited to [A B-prime C], SCR can reuse C after relocating its key/value states and adjusting rotary key positions, but those states may still encode the old prefix. The paper limits the number of relocated spans (K=6 in the main setting) and falls back to standard re-prefilling if cache slots cannot be allocated; multiple relocated spans can compound approximation. A presenter-proposed mitigation is adaptive reuse rather than one fixed K: reuse only when empirical evaluations show low error, and recompute spans when edits alter important dependencies or safety-relevant facts. Test against exact re-prefilling across edit locations, sizes, models, and tasks, measuring both output/task divergence and compute saved. An adjacent research direction is SMem (arXiv:2609.32395), which proposes block-local representations with exact composability/deletion by construction, reporting its own language-model quality trade-offs. SMem is not an implemented fix for SCR and is a very recent preprint; it is evidence that changing the representation architecture is another research path. Sources: CLM Appendix B; SMem abstract.');
+}
+// slide 39 — Risk 4: cost model coverage
+{
+ const s=newSlide('Act V · Critical evaluation','Risk 4 · Lower FLOPs do not guarantee lower deployment cost',39,{subtitle:'PRESENTER ANALYSIS: prefix-reuse FLOPs are a useful model-compute proxy, not a complete systems-cost metric.'});
+ panel(s,0.72,1.67,5.7,2.0,'WHAT THE METRIC MEASURES','CLM defines prefix-reuse FLOPs from prefill of the unmatched context suffix plus decoding of generated tokens. Appendix C also states which lower-order operations are omitted from its theoretical estimate.',{line:C.blue,titleColor:C.blue,bodySize:12.0});
+ panel(s,6.82,1.67,5.7,2.0,'WHAT IT DOES NOT AUTOMATICALLY MEASURE','Wall-clock latency, queueing, tool/API spend, storage I/O, orchestration overhead, energy, memory pressure, or throughput under concurrency need separate measurements.',{line:C.ochre,titleColor:C.ochre,bodySize:11.8});
+ const metrics=[['QUALITY','Success / score'],['LATENCY','p50 / p95 + time-to-completion'],['COST','GPU-hours + API / tool spend'],['SYSTEM','Peak memory + throughput under load']];
+ metrics.forEach((m,i)=>{const x=0.78+i*3.13;panel(s,x,4.07,2.87,1.25,m[0],m[1],{line:[C.teal,C.blue,C.ochre,C.violet][i],titleColor:[C.teal,C.blue,C.ochre,C.violet][i],bodySize:10.2,titleSize:9.5});});
+ takeaway(s,'PROPOSAL: compare quality against end-to-end cost on the same hardware and workload.',5.88);
+ source(s,'CLM, metric definition / Appendix C: https://arxiv.org/html/2609.37725');
+ notes(s,'Category: PRESENTER ANALYSIS. The CLM authors define prefix-reuse FLOPs to capture model computation under standard prefix-cache behavior: prefill from the unmatched suffix after the first prefix mismatch, plus decoding of generated tokens. Appendix C provides the theoretical cost model and explicitly omits certain lower-order operations such as embeddings/output layers, recurrent-state updates, normalization, activation, and softmax operations. That makes the metric useful and more informative than raw token count for this particular question, but it does not claim to measure every part of deployment cost. Tool/API calls, external storage, queueing, orchestration, GPU utilization, energy, and concurrent-request throughput are separate. The right conclusion is not that the paper’s metric is invalid; it is that its scope must remain visible. A proposed evaluation protocol should report task success against prefix-reuse FLOPs, wall-clock p50/p95, time to first useful result and final completion, accelerator time, energy if available, external tool/API cost, peak memory, and throughput under concurrency. Compare systems on the same hardware, tool budget, context budget, and task set. This is a presenter recommendation for more complete systems evaluation, supported by the explicit scope of the CLM metric.');
+}
+// slide 40 — Risk 5: generalization
+{
+ const s=newSlide('Act V · Critical evaluation','Risk 5 · Benchmark wins do not settle generalization',40,{subtitle:'PRESENTER ANALYSIS: strong results across selected settings are evidence, not universal external validity.'});
+ panel(s,0.72,1.67,5.7,2.05,'WHAT THE PAPER DOES COVER','Multiple model/configuration settings; coding, deep research, mathematical optimization, 12-hour EdgeBench runs, and a 24-hour six-repository multi-agent task. Coding/research comparisons also specify a shared harness, 32K context budget, and 100-turn cap.',{line:C.blue,titleColor:C.blue,bodySize:11.7});
+ panel(s,6.82,1.67,5.7,2.05,'WHAT REMAINS UNSETTLED','Performance may vary with model capability, tool quality, context limits, harness choice, task distribution, concurrency, and the cost of the available context-edit interface. Finite benchmarks cannot cover every deployment.',{line:C.ochre,titleColor:C.ochre,bodySize:11.7});
+ panel(s,0.72,4.05,5.7,1.48,'PROPOSAL / OPEN QUESTION · MITIGATION','Expand the matrix across model families/sizes, context budgets, tool environments, and short/long tasks; compare strong heuristic baselines and include cases where no edit is needed.',{line:C.coral,titleColor:C.coral,bodySize:11.3});
+ panel(s,6.82,4.05,5.7,1.48,'PROPOSAL / OPEN QUESTION · TEST','Use held-out workloads, repeated seeds, confidence intervals, independent reproduction, and post-hoc failure analysis. Report when CLM edits help, hurt, or abstains.',{line:C.coral,titleColor:C.coral,bodySize:11.3});
+ takeaway(s,'The correct claim is “promising across these settings,” not “always superior.”',5.88);
+ source(s,'CLM, experimental setup and Appendix E: https://arxiv.org/html/2609.37725');
+ notes(s,'Category: PRESENTER ANALYSIS. The CLM paper does evaluate several models and task families, including coding, BrowseComp-Plus deep research, mathematical optimization, 12-hour EdgeBench-10, and a 24-hour multi-repository agent-swarm task. It would be inaccurate to say the paper tests only one model or one benchmark. The concern is external validity: the evaluated combinations are necessarily a subset of all deployments and can depend on model capability, available tools, agent harness, context budget, task horizon, concurrency, and judging setup. The paper itself observes that context-management gains can depend on the model’s ability to decide when and how to edit context. A proposed evaluation matrix should extend across model families and sizes, different context budgets, tool environments, short and long horizons, single- and multi-agent runs, and tasks where no intervention may be best. Use held-out workloads, multiple seeds where practical, confidence intervals, strong hand-engineered baselines, and independent replication. Publish failure cases and analyze whether edits were necessary. This is a recommendation about scientific generalization, not a claim that the paper’s reported improvements are spurious.');
+}
+// slide 41 — Risk 6: auditability
+{
+ const s=newSlide('Act V · Critical evaluation','Risk 6 · Mutable context complicates auditability and reconstruction',41,{subtitle:'PRESENTER ANALYSIS: the editable working state can obscure how a decision was reached unless history is stored separately.'});
+ placeholder(s,0.72,1.66,6.0,3.5,'Mermaid diagram','32_audit_log_event_sourcing.mmd','Render an append-only event log feeding a mutable working-context projection; support snapshot, diff, provenance and rollback.');
+ panel(s,7.02,1.72,5.5,1.45,'FAILURE MECHANISM · PRESENTER ANALYSIS','The current file shows what the model has now, not necessarily what it previously removed, when it removed it, or which tool output justified a decision.',{line:C.ochre,titleColor:C.ochre,bodySize:11.7});
+ panel(s,7.02,3.42,5.5,1.45,'PROPOSAL / OPEN QUESTION · MITIGATION','Keep an append-only event log plus versioned snapshots and diffs. Record source, timestamp, editor, affected span, and validation result. Use transaction-like commit/rollback for risky edits.',{line:C.coral,titleColor:C.coral,bodySize:11.7});
+ panel(s,0.72,5.42,11.8,0.56,'EXISTING SYSTEMS PATTERN','Event sourcing preserves an immutable history of state changes so current state can be reconstructed and audited.',{line:C.blue,titleColor:C.blue,bodySize:10.0});
+ source(s,'Event sourcing pattern: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/event-sourcing-pattern.html');
+ notes(s,'Category: PRESENTER ANALYSIS, supported by established state-management patterns. The CLM design mirrors live context into an editable file. That is flexible, but a mutable current-state file alone need not retain a complete explanation of past edits or discarded evidence. This becomes more important when context edits can influence future decisions and when multiple agents maintain state. An event-sourcing pattern stores state-changing events in an append-only record, allowing the current projection to be reconstructed and inspected; AWS’s architecture guidance describes auditability, traceability, and point-in-time reconstruction as motivations for event sourcing. A CLM system could keep the live working context compact while preserving a separate immutable audit stream of the original message/tool output, edit diff, provenance, timestamp, agent identity, and validation result. Use versioned snapshots and transaction-like commit/rollback for high-risk edits. For multi-agent state, add explicit ownership or optimistic concurrency/version checks to avoid stale writes. Measure replay fidelity, audit completeness, storage overhead, and the ability to explain a failed task from its event log. This is a proposed systems safeguard grounded in an established architecture pattern, not a feature claimed by the CLM paper.');
+}
+// slide 42 — Risk 7: reward hacking
+{
+ const s=newSlide('Act V · Critical evaluation','Risk 7 · Efficiency objectives can be gamed',42,{subtitle:'AUTHOR-ACKNOWLEDGED RISK: rewarding edit frequency or context volume can encourage harmful edits.'});
+ panel(s,0.72,1.66,5.7,2.0,'PAPER-ACKNOWLEDGED FAILURE MODE','The CLM paper warns that rewarding edit frequency or removed context volume can induce unnecessary edits, discard important information, or hurt prefix reuse.',{line:C.violet,titleColor:C.violet,bodySize:12.0});
+ panel(s,6.82,1.66,5.7,2.0,'PAPER METHOD · SUCCESS-GATED EFFICIENCY','The authors add an efficiency advantage only among successful trajectories, re-ranking successful runs by prefix-reuse FLOPs. Failed trajectories receive no efficiency bonus.',{line:C.blue,titleColor:C.blue,bodySize:12.0});
+ panel(s,0.72,4.0,5.7,1.72,'PRESENTER ANALYSIS · RESIDUAL RISK','Success gating reduces one failure mode, but behavior can still overfit the benchmark success metric or trade exact retention/security for the rewarded cost measure.',{line:C.ochre,titleColor:C.ochre,bodySize:11.7});
+ panel(s,6.82,4.0,5.7,1.72,'PROPOSAL / OPEN QUESTION · TEST','Run reward ablations and adversarial delayed-relevance tasks. Gate on task success and critical-fact retention; add penalties for unauthorized actions, invalid state, and excessive edit churn.',{line:C.coral,titleColor:C.coral,bodySize:11.7});
+ takeaway(s,'Optimize successful work—not the amount of context deleted.',5.98);
+ source(s,'CLM, Section 4.2 reward design: https://arxiv.org/html/2609.37725');
+ notes(s,'Category: AUTHOR-ACKNOWLEDGED RISK and PAPER METHOD, followed by presenter analysis and a proposed test. This is directly acknowledged by the CLM authors. They note that outcome rewards are weak supervision for context editing: a successful trajectory can contain inefficient edits, and a failed trajectory can contain useful ones. They warn that directly rewarding edit frequency or removed context volume can reward-hack by encouraging unnecessary edits, deleting important information, or harming prefix reuse. Their response is a success-gated efficiency advantage: only successful trajectories receive the additional efficiency signal, which re-ranks them by estimated prefix-reuse FLOPs. This is a meaningful design choice, but it does not prove every other reward misspecification is resolved. The metric and task-success judge remain proxies. A presenter-proposed extension would add explicit guardrail metrics for exact retention of critical facts, safety-policy violations, invalid context mutations, and edit churn, and then conduct reward ablations on delayed-relevance and adversarial tasks. The key principle is to optimize successful work subject to correctness and safety, rather than treating context deletion as an end in itself. Source: CLM Section 4.2.');
+}
+// slide 43 — final architecture with explicit ownership boundaries
+{
+ const s=newSlide('Act VI · Synthesis','A context runtime needs explicit responsibility boundaries',43,{subtitle:'Presenter synthesis: model-controlled context does not eliminate the runtime or outer-system policy layer.'});
+ panel(s,0.72,1.68,3.82,3.7,'1 · MODEL / CONTEXT POLICY',`Proposes edits to the working context.\n\nSelects what to retain, summarize, reorganize, or retrieve.\n\nCan learn reusable strategies through instructions, skill evolution, or training.`,{line:C.blue,titleColor:C.blue,bodySize:12.2});
+ panel(s,4.76,1.68,3.82,3.7,'2 · SERVING RUNTIME',`Synchronizes the context representation.\n\nExecutes prefill/decode; manages KV cache, scheduling and reuse.\n\nCan choose exact recomputation or an approximate cache-reuse path.`,{line:C.teal,titleColor:C.teal,bodySize:12.0});
+ panel(s,8.80,1.68,3.82,3.7,'3 · OUTER SYSTEM / TRUST',`Keeps trusted policy outside mutable task context.\n\nEnforces write boundaries, provenance, tool permissions and validation.\n\nMaintains immutable logs and approval gates.`,{line:C.coral,titleColor:C.coral,bodySize:11.8});
+ line(s,4.56,3.18,4.72,3.18,C.ochre,1.7,'solid',undefined,'triangle');
+ line(s,8.60,3.18,8.76,3.18,C.ochre,1.7,'solid',undefined,'triangle');
+ rect(s,0.9,5.82,11.55,0.45,C.pale,C.sand,{lineWidth:0.7});
+ addText(s,'CLM moves context-management control toward the model; serving and security remain system responsibilities.',1.08,5.87,11.18,0.32,{size:11.5,color:C.ink,bold:true,align:'center'});
+ takeaway(s,'The model proposes; the runtime executes; the outer system constrains and audits.',6.47);
+ source(s,'Synthesized from CLM implementation + SCR; security controls informed by OWASP / NIST guidance.');
+ notes(s,'This diagram is the presenter’s synthesis of the preceding papers, not an architecture claimed by any single source. It separates responsibility into three components. First, the model proposes context changes and decides what to retain; CLM moves this decision toward the model and exposes a file-editing interface. Second, the serving runtime synchronizes context changes, runs inference, and manages prefill, decode, and KV-cache reuse. SGLang, PagedAttention, CacheBlend, and SCR illustrate different mechanisms in this layer. Third, the outer system enforces what the model is allowed to read, write, and execute; it preserves trusted policy, provenance, permissions, validation, immutable audit logs, and human approval where needed. This division is important because allowing the model to manage context does not imply that it should also define its own permissions or replace cache/runtime engineering. The design is an architectural proposal grounded in the responsibilities visible across the CLM, serving, and security literature; it should be tested for both task utility and enforcement correctness.');
+}
+// slide 44 — complete OS analogy
+{
+ const s=newSlide('Act VI · Synthesis · The OS analogy','The LLM is the CPU; context is the working set',44,{subtitle:'The analogy ties information management, execution, and control into one systems picture.'});
  const rows=[
   ['CPU','LLM inference',C.bluePale,C.blue],
   ['Working set','Live context',C.tealPale,C.teal],
@@ -621,10 +716,11 @@ function smallLabel(slide,text,x,y,w,color=C.muted){ addText(slide,text,x,y,w,0.
    line(s,5.36,y+0.17,6.98,y+0.17,C.sand,0.85,'dash');
    rect(s,7.08,y,5.34,0.34,r[2],r[3],{lineWidth:0.8}); addText(s,r[1],7.22,y+0.015,5.05,0.3,{size:10.5,color:C.ink,bold:true});
  });
- takeaway(s,'CLM is analogous to a process managing its working set—not an OS replacement.');
- notes(s,'I want to close the main argument by returning to the operating-system analogy. The LLM is the compute engine, while its live context behaves like a working set. MemGPT and MemoryOS give us memory-hierarchy analogies; RAG and persistent memory serve as external stores. Tool calls and MCP resemble system-call interfaces, and Skills package reusable procedures. SGLang provides execution-runtime mechanisms, while PagedAttention, CacheBlend, and SCR address different kinds of cache allocation and reuse. Finally, provenance and permissions play a role similar to memory protection. The analogy is useful because it highlights the responsibilities of a context runtime, but it is not a literal equivalence: language-model contexts, KV states, and OS memory have different semantics and guarantees. CLM is best understood as a process taking greater responsibility for its working set, not as a replacement for the operating system or serving runtime.');
+ takeaway(s,'Analogy, not equivalence: token contexts, KV states, and OS memory have different mechanics.',6.55);
+ source(s,'MemGPT · PagedAttention · SGLang · MCP / Agent Skills · CLM');
+ notes(s,'I want to close the main argument by returning to the operating-system analogy. The LLM is the compute engine, while its live context behaves like a working set. MemGPT and MemoryOS give us memory-hierarchy analogies; RAG and persistent memory serve as external stores. Tool calls and MCP resemble system-call interfaces, and Skills package reusable procedures. SGLang provides execution-runtime mechanisms, while PagedAttention, CacheBlend, and SCR address different kinds of cache allocation and reuse. Finally, provenance and permissions play a role similar to memory protection. The analogy is useful because it highlights the responsibilities of a context runtime, but it is not a literal equivalence: language-model contexts, KV states, and OS memory have different semantics and guarantees. CLM is best understood as a process taking greater responsibility for its working set, not as a replacement for the operating system or serving runtime. This table is the conceptual map; the final slide returns to the motivating scaling question and states the takeaway without introducing new material.');
 }
-// slide 38
+// slide 45 — final thesis
 {
  const s=pptx.addSlide(); s.background={color:C.dark};
  addText(s,'THE SYSTEMS QUESTION',0.75,0.68,5.2,0.28,{size:9,color:'A6C9C5',bold:true,charSpacing:1.3});
@@ -638,12 +734,12 @@ function smallLabel(slide,text,x,y,w,color=C.muted){ addText(slide,text,x,y,w,0.
  });
  line(s,0.86,5.76,12.0,5.76,'47606D',0.9);
  addText(s,'The challenge is not only to enlarge the context window, but to manage the context that enters it.',0.88,6.0,11.4,0.56,{size:16,color:'A6C9C5',bold:true});
- addText(s,'38',12.20,7.13,0.45,0.18,{size:8,color:'A6C9C5',mono:true,align:'right'});
- notes(s,'The central shift is from optimizing a single model computation to managing a stateful computation across many inferences. Context selection determines what information the model can use. Memory systems preserve information beyond the live window. Serving systems determine which computation can be reused. CLM asks whether the model itself can learn to manage part of that state. The systems question is therefore broader than context length: what should be present, how much should it cost, and who should be allowed to change it? I would close with one final sentence: The key systems question is no longer just how much context a model can accept, but how we manage that context—and which parts of that responsibility belong in the runtime versus the model.');
+ addText(s,'45',12.20,7.13,0.45,0.18,{size:8,color:'A6C9C5',mono:true,align:'right'});
+ notes(s,'This is the final answer to the question posed near the start. The model computes, but an agent accumulates and transforms state across many inference steps. The context runtime determines which information is active, how context edits affect cached computation, and which actions are permitted. CLM proposes that part of the context-management policy can move from the harness into model behavior; it does not remove the need for an efficient serving system or outer-system safety controls. The key systems question is therefore not merely how much context a model can accept, but how to manage that context at the right quality, cost, and level of control. I would end here without adding a “thank you” slide, and take questions from this point.');
 }
-// slide 39 references
+// slide 46 references — context, memory, CLM
 {
- const s=newSlide('References','Research foundations · Context and memory',39,{subtitle:'Core papers underpinning the motivation and model-side context-management progression.'});
+ const s=newSlide('References','Research foundations · Context and memory',46,{subtitle:'Core papers underpinning the motivation and model-side context-management progression.'});
  const left=[
   ['Lewis et al. (2020)','Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks','https://arxiv.org/abs/2005.11401'],
   ['Liu et al. (2024)','Lost in the Middle: How Language Models Use Long Contexts','https://aclanthology.org/2024.tacl-1.9/'],
@@ -656,25 +752,27 @@ function smallLabel(slide,text,x,y,w,color=C.muted){ addText(slide,text,x,y,w,0.
  ];
  function refcol(arr,x){arr.forEach((r,i)=>{const y=1.62+i*1.55;rect(s,x,y,5.85,1.28,C.surface,C.sand,{lineWidth:0.8});addText(s,r[0],x+0.16,y+0.1,5.48,0.22,{size:9,color:C.teal,bold:true});addText(s,r[1],x+0.16,y+0.35,5.48,0.37,{size:11.2,color:C.ink,bold:true});addText(s,r[2],x+0.16,y+0.82,5.48,0.26,{size:8,color:C.blue});});}
  refcol(left,0.72);refcol(right,6.78);
- addText(s,'Full bibliography and figure-source notes should be retained in the speaker notes or supplementary handout.',0.84,6.53,11.5,0.25,{size:9,color:C.muted,italic:true});
- notes(s,'These references establish the problem progression: RAG externalizes knowledge; Lost in the Middle motivates attention to effective context use; MemGPT and MemoryOS explore memory hierarchies; Recursive Language Models inspect very large inputs from an external environment; and Context Language Models proposes model-controlled transformations of the live context. CLM is a recent arXiv preprint, so I have treated it as emerging evidence and included it as the central proposal rather than an established consensus.');
+ addText(s,'Full links and figure-source notes are retained in the asset map and speaker notes.',0.84,6.53,11.5,0.25,{size:9,color:C.muted,italic:true});
+ notes(s,'These references establish the problem progression: RAG externalizes knowledge; Lost in the Middle motivates attention to effective context use; MemGPT and MemoryOS explore memory hierarchies; Recursive Language Models inspect very large inputs from an external environment; and Context Language Models proposes model-controlled transformations of live context. CLM is a recent arXiv preprint, so it is treated here as emerging evidence rather than established consensus.');
 }
-// slide 40 references
+// slide 47 references — execution, security, measurement and alternative cache design
 {
- const s=newSlide('References','Research foundations · Execution and reliability',40,{subtitle:'Systems mechanisms and safety work supporting the execution-cost and trust arguments.'});
+ const s=newSlide('References','Research foundations · Execution, security, and evaluation',47,{subtitle:'Systems mechanisms and supporting guidance for the critical-evaluation section.'});
  const refs=[
   ['Zheng et al. (2024)','SGLang: Efficient Execution of Structured Language Model Programs · NeurIPS 2024','https://proceedings.neurips.cc/paper_files/paper/2024/hash/724be4472168f31ba1c9ac630f15dec8-Abstract-Conference.html'],
   ['Kwon et al. (2023)','Efficient Memory Management for Large Language Model Serving with PagedAttention · SOSP 2023','https://arxiv.org/abs/2309.06180'],
   ['Yao et al. (2025)','CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion · EuroSys 2025','https://www.microsoft.com/en-us/research/publication/you-only-prefill-once-combining-cached-knowledge-for-large-language-model-serving-with-cacheblend/'],
-  ['Debenedetti et al. (2024)','AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents','https://arxiv.org/abs/2406.13352'],
-  ['Anthropic / MCP','Model Context Protocol documentation and specification','https://modelcontextprotocol.io/'],
-  ['Schmotz et al. (2025)','Agent Skills Enable a New Class of Realistic and Trivially Simple Prompt Injections','https://arxiv.org/abs/2510.26328'],
+  ['Debenedetti et al. (2024)','AgentDojo: Prompt-injection evaluation for tool-using agents · NeurIPS 2024','https://arxiv.org/abs/2406.13352'],
+  ['OWASP (living guidance)','Top 10 for LLM Applications: Prompt Injection and Excessive Agency','https://owasp.org/www-project-top-10-for-large-language-model-applications/'],
+  ['NIST (2024)','AI Risk Management Framework: Generative AI Profile','https://doi.org/10.6028/NIST.AI.600-1'],
+  ['AWS Prescriptive Guidance','Event Sourcing Pattern: immutable history and state reconstruction','https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/event-sourcing-pattern.html'],
+  ['Wang & Liu (2026)','Memory as a cache: Exact context reuse and deletion by construction (SMem), arXiv preprint','https://arxiv.org/abs/2609.32395'],
  ];
- refs.forEach((r,i)=>{const col=i%2,row=Math.floor(i/2),x=0.72+col*6.05,y=1.52+row*1.55;rect(s,x,y,5.82,1.3,C.surface,C.sand,{lineWidth:0.8});addText(s,r[0],x+0.14,y+0.08,5.52,0.2,{size:8.7,color:C.teal,bold:true});addText(s,r[1],x+0.14,y+0.31,5.52,0.49,{size:10.2,color:C.ink,bold:true,valign:'top'});addText(s,r[2],x+0.14,y+0.86,5.52,0.28,{size:7.2,color:C.blue,valign:'top'});});
- addText(s,'All reported performance numbers are attributed to the cited paper and its evaluated setting.',0.84,6.53,11.5,0.25,{size:9,color:C.muted,italic:true});
- notes(s,'The supporting systems references show how this presentation connects to established ML systems topics: structured LLM program execution, KV-cache memory management, and cache reuse for RAG. AgentDojo grounds the point that tool-returned content is a security surface. MCP and Skills document the current practice around capability interfaces and reusable procedural resources. Wherever benchmark numbers were used, they are presented as the cited authors’ reported findings under specific evaluation conditions.');
+ refs.forEach((r,i)=>{const col=i%2,row=Math.floor(i/2),x=0.72+col*6.05,y=1.42+row*1.24;rect(s,x,y,5.82,1.05,C.surface,C.sand,{lineWidth:0.8});addText(s,r[0],x+0.14,y+0.06,5.52,0.18,{size:8.3,color:C.teal,bold:true});addText(s,r[1],x+0.14,y+0.28,5.52,0.37,{size:9.1,color:C.ink,bold:true,valign:'top'});addText(s,r[2],x+0.14,y+0.72,5.52,0.20,{size:7.1,color:C.blue,valign:'top'});});
+ addText(s,'Current standards / guidance should be rechecked before deployment; these sources support the design principles, not direct CLM benchmark claims.',0.84,6.60,11.5,0.23,{size:8.5,color:C.muted,italic:true});
+ notes(s,'Supporting references for the systems critique: SGLang and PagedAttention establish the serving/runtime context; CacheBlend explores reuse from multiple cached chunks; AgentDojo evaluates prompt injection in tool-using agents; OWASP and the NIST Generative AI Profile provide security and risk-management guidance; event sourcing is an established pattern for preserving an immutable state-change history; and SMem is a very recent preprint proposing a different representation with more exact composability/deletion properties and its own quality trade-offs. These sources support general principles and alternative research directions, but they do not directly prove that any proposed mitigation here solves the CLM-specific risks.');
 }
 
 // Validate slide count and write.
-if (pptx._slides.length !== 40) throw new Error(`Expected 40 slides, got ${pptx._slides.length}`);
+if (pptx._slides.length !== 47) throw new Error(`Expected 47 slides, got ${pptx._slides.length}`);
 pptx.writeFile({ fileName: '/mnt/data/context_atlas_updated_deck.pptx' });

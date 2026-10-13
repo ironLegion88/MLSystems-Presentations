@@ -410,7 +410,7 @@ class SuffixCacheReuseScene(Scene):
 
 
 class OSAnalogyScene(Scene):
-    """Slide 37: full OS analogy recap immediately before the final thesis slide."""
+    """Slide 44: full OS analogy recap immediately before the final thesis slide."""
     def construct(self):
         section_title(self, "The complete OS analogy", "An organizing analogy for the emerging context runtime")
         # three column headers

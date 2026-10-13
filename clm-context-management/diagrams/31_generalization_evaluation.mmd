@@ -1,0 +1,15 @@
+%% Slide 40 — evaluate context policies across a matrix of deployment conditions.
+flowchart LR
+    M[Model families] --> X[Held-out evaluation matrix]
+    T[Task domains + horizons] --> X
+    B[Context budgets] --> X
+    H[Harnesses + tool environments] --> X
+    R[Seeds + repeated trials] --> X
+    X --> O[Success / errors / confidence intervals]
+    O --> C[Generalization claim bounded to tested conditions]
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef synth fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class M,B,H model
+    class T,R context
+    class X,O,C synth

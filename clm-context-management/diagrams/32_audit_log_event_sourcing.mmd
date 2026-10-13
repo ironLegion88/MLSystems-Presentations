@@ -1,0 +1,14 @@
+%% Slide 41 — immutable audit stream produces an editable working projection.
+flowchart LR
+    A[Context edit / tool action] --> E[(Append-only event log)]
+    E --> S[Versioned snapshot / projection]
+    S --> W[Editable working context]
+    E --> R[Replay / audit / rollback]
+    W --> L(LLM / CLM)
+    L --> A
+    classDef context fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef store fill:#E5DDF0,stroke:#8973A8,color:#332F2B,stroke-width:1.5px
+    classDef model fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    class W,A context
+    class E,S,R store
+    class L model

@@ -1,0 +1,14 @@
+%% Slide 39 — complete systems evaluation, not only FLOPs.
+flowchart LR
+    S[Task success / quality] --> R[Accuracy–cost frontier]
+    F[Model FLOPs] --> R
+    L[Wall-clock latency] --> R
+    A[Tool + API cost] --> R
+    E[Energy + accelerator time] --> R
+    M[Memory + throughput] --> R
+    classDef quality fill:#DCECE8,stroke:#397F78,color:#332F2B,stroke-width:1.5px
+    classDef metric fill:#E5EDF4,stroke:#426A8C,color:#332F2B,stroke-width:1.5px
+    classDef synth fill:#E8DCCB,stroke:#C49A6C,color:#332F2B,stroke-width:1.5px
+    class S quality
+    class F,L,A,E,M metric
+    class R synth
